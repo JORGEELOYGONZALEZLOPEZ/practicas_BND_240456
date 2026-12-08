@@ -7,7 +7,7 @@
 ## Características principales
 
 - **Línea del tiempo cronológica:** Recorrido organizado del lunes 23 al viernes 27 de noviembre de 2026 con eje vertical y marcadores diferenciados por tipo de actividad (*Conferencia Magistral* y *Taller*).
-- **Redacción por sesión:** Cada conferencia y taller cuenta con hora, ponente, sede o modalidad y una descripción redactada en tiempo pasado sobre lo abordado en la sesión.
+- **Ficha por ponencia:** Cada conferencia y taller cuenta con hora, ponente, fotografía, tarjeta de evidencia, sede o modalidad, una descripción redactada en tiempo pasado, una conclusión, puntos de interés y metas de aprendizaje.
 - **Conclusiones, intereses y metas:** Apartado dedicado a sintetizar los aprendizajes obtenidos, los temas de interés tecnológico y las metas académicas y de desarrollo tras el congreso.
 - **Filtro por día:** Navegación rápida para consultar todo el programa (`Todos`) o filtrar por jornada (`Lunes`, `Martes`, `Miércoles`, `Jueves`, `Viernes`).
 - **Galería por carpeta y visor ampliado:** Incorporación de todas las imágenes almacenadas en las carpetas de cada día con vista ampliada (modal/lightbox).
