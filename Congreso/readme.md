@@ -1,6 +1,6 @@
 # 2.° Congreso Internacional NEXT · UTXJ 2026 — Línea del Tiempo
 
-- 🕒 **[Línea del Tiempo — 2.° Congreso Internacional NEXT · UTXJ 2026](https://jorgeeloygonzalezlopez.github.io/practicas_BND_240456/Congreso/index.html)** — Bitácora web interactiva en modo oscuro que reúne el recorrido cronológico, las reseñas por sesión, la sección de conclusiones, intereses y metas, y las evidencias fotográficas del congreso realizado del **23 al 27 de noviembre de 2026** en modalidad virtual y presencial (Universidad Tecnológica de Xicotepec de Juárez y Centro Cultural Xicotepec).
+- 🕒 **[Línea del Tiempo — 2.° Congreso Internacional NEXT · UTXJ 2026](https://jorgeeloygonzalezlopez.github.io/practicas_BND_240456/Congreso/linea del tiempo.html)** — Bitácora web interactiva en modo oscuro que reúne el recorrido cronológico, las reseñas por sesión, la sección de conclusiones, intereses y metas, y las evidencias fotográficas del congreso realizado del **23 al 27 de noviembre de 2026** en modalidad virtual y presencial (Universidad Tecnológica de Xicotepec de Juárez y Centro Cultural Xicotepec).
 
 ---
 
