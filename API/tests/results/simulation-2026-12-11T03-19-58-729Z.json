@@ -1,0 +1,881 @@
+{
+  "run_id": "simmxif3may",
+  "base_url": "http://127.0.0.1:40462",
+  "generated_at": "2026-12-11T03:19:58.730Z",
+  "scenario": {
+    "users": 10,
+    "products": 10,
+    "orders": 10,
+    "addresses": 10,
+    "reviews": 10,
+    "tracking": 10,
+    "batch": 10,
+    "seed": 2026
+  },
+  "auth": {
+    "user": "superadmin@demo.mx",
+    "role": "superadmin"
+  },
+  "totals": {
+    "pass": 14,
+    "fail": 0,
+    "skip": 3
+  },
+  "checks": [
+    {
+      "name": "Login superadmin",
+      "status": "PASS",
+      "detail": "superadmin@demo.mx / superadmin",
+      "evidence": null
+    },
+    {
+      "name": "Simulacion users-mix",
+      "status": "PASS",
+      "detail": "20 registros en 667 ms, job sim-mxif3nb0-11ef860c",
+      "evidence": {
+        "users": 10,
+        "people": 10,
+        "roles": {
+          "common": 10
+        }
+      }
+    },
+    {
+      "name": "Job de usuarios recuperable",
+      "status": "PASS",
+      "detail": "HTTP 200",
+      "evidence": null
+    },
+    {
+      "name": "Simulacion products",
+      "status": "PASS",
+      "detail": "30 registros en 806 ms, job sim-mxif3o2z-bc521739",
+      "evidence": {
+        "products": 10,
+        "product_seller_links": 10,
+        "product_category_links": 10
+      }
+    },
+    {
+      "name": "Simulacion orders",
+      "status": "PASS",
+      "detail": "28 registros en 3959 ms, job sim-mxif3owk-61506dd6",
+      "evidence": {
+        "orders": 10,
+        "order_items": 18
+      }
+    },
+    {
+      "name": "Simulacion addresses",
+      "status": "SKIP",
+      "detail": "HTTP 503 en 1679 ms",
+      "evidence": "{\"error\":{\"code\":\"NOSQL_UNAVAILABLE\",\"message\":\"MongoDB no esta disponible o rechazo la operacion\",\"request_id\":\"req-simmxif3may\"}}"
+    },
+    {
+      "name": "Simulacion reviews",
+      "status": "PASS",
+      "detail": "11 registros en 505 ms, job sim-mxif3tg7-a8e395eb",
+      "evidence": {
+        "reviews": 10,
+        "skipped_duplicates": 0,
+        "verified_reviews": 1
+      }
+    },
+    {
+      "name": "Simulacion tracking",
+      "status": "SKIP",
+      "detail": "HTTP 503 en 541 ms",
+      "evidence": "{\"error\":{\"code\":\"NOSQL_UNAVAILABLE\",\"message\":\"MongoDB no esta disponible o rechazo la operacion\",\"request_id\":\"req-simmxif3may\"}}"
+    },
+    {
+      "name": "Simulacion full",
+      "status": "SKIP",
+      "detail": "HTTP 503 en 3682 ms",
+      "evidence": "{\"error\":{\"code\":\"NOSQL_UNAVAILABLE\",\"message\":\"MongoDB no esta disponible o rechazo la operacion\",\"request_id\":\"req-simmxif3may\"}}"
+    },
+    {
+      "name": "Determinismo con la misma semilla",
+      "status": "PASS",
+      "detail": "users=3 vs 3",
+      "evidence": null
+    },
+    {
+      "name": "Crecimiento de datos SQL",
+      "status": "PASS",
+      "detail": "usuarios +18, productos +12, pedidos +12",
+      "evidence": null
+    },
+    {
+      "name": "Auditoria SQL incrementada",
+      "status": "PASS",
+      "detail": "tb_logs 34 -> 51",
+      "evidence": null
+    },
+    {
+      "name": "MongoDB con documentos",
+      "status": "PASS",
+      "detail": "domicilios=0 resenas=12 seguimiento=0 logs=127",
+      "evidence": null
+    },
+    {
+      "name": "Integridad referencial SQL-NoSQL",
+      "status": "PASS",
+      "detail": "sin referencias huerfanas",
+      "evidence": null
+    },
+    {
+      "name": "Historial de jobs",
+      "status": "PASS",
+      "detail": "10 jobs recientes",
+      "evidence": null
+    },
+    {
+      "name": "Bitacora SQL de simulacion",
+      "status": "PASS",
+      "detail": "HTTP 200",
+      "evidence": null
+    },
+    {
+      "name": "Bitacora NoSQL de simulacion",
+      "status": "PASS",
+      "detail": "HTTP 200",
+      "evidence": null
+    }
+  ],
+  "evidence": {
+    "statistics_before": {
+      "generated_at": "2026-12-11T03:19:42.185Z",
+      "sql": {
+        "users": 12,
+        "users_by_role": {
+          "admin": 1,
+          "buyer": 2,
+          "common": 4,
+          "seller": 3,
+          "superadmin": 1,
+          "support": 1
+        },
+        "products": 4,
+        "stock_units": 1229,
+        "categories": 1,
+        "orders": 4,
+        "orders_by_status": {
+          "Accepted": 1,
+          "Delivered": 2,
+          "Preparing": 1
+        },
+        "order_items": 4,
+        "address_mirrors": 0,
+        "audit_events": 34
+      },
+      "nosql": {
+        "status": "up",
+        "addresses": 0,
+        "reviews": 2,
+        "shipment_tracking": 0,
+        "logs": 103
+      },
+      "jobs": [
+        {
+          "job_id": "sim-mxif3hgy-a9b4ea40",
+          "type": "full",
+          "status": "ERROR",
+          "actor_id": 1,
+          "actor_role": "superadmin",
+          "seed": 107,
+          "requested": {
+            "users": 1,
+            "products": 1,
+            "orders": 1,
+            "addresses": 1,
+            "reviews": 1,
+            "tracking": 1,
+            "seed": 107,
+            "batch_size": 2
+          },
+          "created": {},
+          "error": {
+            "code": 121,
+            "message": "Document failed validation"
+          },
+          "started_at": "2026-12-11T03:19:35.218Z",
+          "duration_ms": 2828
+        },
+        {
+          "job_id": "sim-mxif3h3r-4f0e1675",
+          "type": "shipment-tracking",
+          "status": "ERROR",
+          "actor_id": 1,
+          "actor_role": "superadmin",
+          "seed": 106,
+          "requested": {
+            "count": 2,
+            "seed": 106,
+            "batch_size": 2
+          },
+          "created": {},
+          "error": {
+            "code": 121,
+            "message": "Document failed validation"
+          },
+          "started_at": "2026-12-11T03:19:34.743Z",
+          "duration_ms": 237
+        },
+        {
+          "job_id": "sim-mxif3gjf-7bd23f5b",
+          "type": "reviews",
+          "status": "SUCCESS",
+          "actor_id": 1,
+          "actor_role": "superadmin",
+          "seed": 105,
+          "requested": {
+            "count": 2,
+            "seed": 105,
+            "batch_size": 2
+          },
+          "created": {
+            "reviews": 2,
+            "skipped_duplicates": 0,
+            "verified_reviews": 1
+          },
+          "error": null,
+          "started_at": "2026-12-11T03:19:34.011Z",
+          "duration_ms": 484,
+          "finished_at": "2026-12-11T03:19:34.495Z"
+        },
+        {
+          "job_id": "sim-mxif3fsi-95a9c641",
+          "type": "addresses",
+          "status": "ERROR",
+          "actor_id": 1,
+          "actor_role": "superadmin",
+          "seed": 104,
+          "requested": {
+            "count": 2,
+            "seed": 104,
+            "batch_size": 2
+          },
+          "created": {},
+          "error": {
+            "code": 121,
+            "message": "Document failed validation"
+          },
+          "started_at": "2026-12-11T03:19:33.042Z",
+          "duration_ms": 731
+        },
+        {
+          "job_id": "sim-mxif3ejl-eca210d2",
+          "type": "orders",
+          "status": "SUCCESS",
+          "actor_id": 1,
+          "actor_role": "superadmin",
+          "seed": 103,
+          "requested": {
+            "count": 2,
+            "seed": 103,
+            "batch_size": 2
+          },
+          "created": {
+            "orders": 2,
+            "order_items": 2,
+            "sample_ids": [
+              2,
+              3
+            ]
+          },
+          "error": null,
+          "started_at": "2026-12-11T03:19:31.425Z",
+          "duration_ms": 1355,
+          "finished_at": "2026-12-11T03:19:32.780Z"
+        },
+        {
+          "job_id": "sim-mxif3dt3-2481cc9a",
+          "type": "products",
+          "status": "SUCCESS",
+          "actor_id": 1,
+          "actor_role": "superadmin",
+          "seed": 102,
+          "requested": {
+            "count": 2,
+            "seed": 102,
+            "batch_size": 2
+          },
+          "created": {
+            "products": 2,
+            "product_seller_links": 2,
+            "product_category_links": 2,
+            "sample_ids": [
+              2,
+              3
+            ]
+          },
+          "error": null,
+          "started_at": "2026-12-11T03:19:30.471Z",
+          "duration_ms": 724,
+          "finished_at": "2026-12-11T03:19:31.195Z"
+        },
+        {
+          "job_id": "sim-mxif3d15-20b281d3",
+          "type": "users",
+          "status": "SUCCESS",
+          "actor_id": 1,
+          "actor_role": "superadmin",
+          "seed": 101,
+          "requested": {
+            "count": 2,
+            "role": "common",
+            "seed": 101,
+            "batch_size": 2
+          },
+          "created": {
+            "users": 2,
+            "people": 2,
+            "roles": {
+              "common": 2
+            },
+            "sample_ids": [
+              10,
+              11
+            ]
+          },
+          "error": null,
+          "started_at": "2026-12-11T03:19:29.465Z",
+          "duration_ms": 677,
+          "finished_at": "2026-12-11T03:19:30.142Z"
+        }
+      ],
+      "invalid_references": {
+        "addresses_without_user": 4,
+        "review_users_without_user": 4,
+        "reviews_without_product": 6,
+        "tracking_without_order": 6
+      }
+    },
+    "users-mix": {
+      "http_status": 201,
+      "duration_ms": 928,
+      "request": {
+        "count": 10,
+        "seed": 2026,
+        "batch_size": 10
+      },
+      "response": {
+        "data": {
+          "job_id": "sim-mxif3nb0-11ef860c",
+          "type": "users",
+          "status": "SUCCESS",
+          "actor_id": 1,
+          "actor_role": "superadmin",
+          "seed": 2026,
+          "requested": {
+            "count": 10,
+            "seed": 2026,
+            "batch_size": 10
+          },
+          "created": {
+            "users": 10,
+            "people": 10,
+            "roles": {
+              "common": 10
+            },
+            "sample_ids": [
+              13,
+              14,
+              15,
+              16,
+              17
+            ]
+          },
+          "error": null,
+          "started_at": "2026-12-11T03:19:42.780Z",
+          "duration_ms": 667,
+          "finished_at": "2026-12-11T03:19:43.447Z"
+        }
+      },
+      "error": null
+    },
+    "products": {
+      "http_status": 201,
+      "duration_ms": 1050,
+      "request": {
+        "count": 10,
+        "seed": 2027,
+        "batch_size": 10
+      },
+      "response": {
+        "data": {
+          "job_id": "sim-mxif3o2z-bc521739",
+          "type": "products",
+          "status": "SUCCESS",
+          "actor_id": 1,
+          "actor_role": "superadmin",
+          "seed": 2027,
+          "requested": {
+            "count": 10,
+            "seed": 2027,
+            "batch_size": 10
+          },
+          "created": {
+            "products": 10,
+            "product_seller_links": 10,
+            "product_category_links": 10,
+            "sample_ids": [
+              5,
+              6,
+              7,
+              8,
+              9
+            ]
+          },
+          "error": null,
+          "started_at": "2026-12-11T03:19:43.788Z",
+          "duration_ms": 806,
+          "finished_at": "2026-12-11T03:19:44.594Z"
+        }
+      },
+      "error": null
+    },
+    "orders": {
+      "http_status": 201,
+      "duration_ms": 4229,
+      "request": {
+        "count": 10,
+        "seed": 2028,
+        "batch_size": 10
+      },
+      "response": {
+        "data": {
+          "job_id": "sim-mxif3owk-61506dd6",
+          "type": "orders",
+          "status": "SUCCESS",
+          "actor_id": 1,
+          "actor_role": "superadmin",
+          "seed": 2028,
+          "requested": {
+            "count": 10,
+            "seed": 2028,
+            "batch_size": 10
+          },
+          "created": {
+            "orders": 10,
+            "order_items": 18,
+            "sample_ids": [
+              5,
+              6,
+              7,
+              8,
+              9
+            ]
+          },
+          "error": null,
+          "started_at": "2026-12-11T03:19:44.852Z",
+          "duration_ms": 3959,
+          "finished_at": "2026-12-11T03:19:48.811Z"
+        }
+      },
+      "error": null
+    },
+    "addresses": {
+      "http_status": 503,
+      "duration_ms": 1679,
+      "request": {
+        "count": 10,
+        "seed": 2029,
+        "batch_size": 10
+      },
+      "response": {
+        "error": {
+          "code": "NOSQL_UNAVAILABLE",
+          "message": "MongoDB no esta disponible o rechazo la operacion",
+          "request_id": "req-simmxif3may"
+        }
+      },
+      "error": null
+    },
+    "reviews": {
+      "http_status": 201,
+      "duration_ms": 736,
+      "request": {
+        "count": 10,
+        "seed": 2030,
+        "batch_size": 10
+      },
+      "response": {
+        "data": {
+          "job_id": "sim-mxif3tg7-a8e395eb",
+          "type": "reviews",
+          "status": "SUCCESS",
+          "actor_id": 1,
+          "actor_role": "superadmin",
+          "seed": 2030,
+          "requested": {
+            "count": 10,
+            "seed": 2030,
+            "batch_size": 10
+          },
+          "created": {
+            "reviews": 10,
+            "skipped_duplicates": 0,
+            "verified_reviews": 1
+          },
+          "error": null,
+          "started_at": "2026-12-11T03:19:50.743Z",
+          "duration_ms": 505,
+          "finished_at": "2026-12-11T03:19:51.248Z"
+        }
+      },
+      "error": null
+    },
+    "tracking": {
+      "http_status": 503,
+      "duration_ms": 541,
+      "request": {
+        "count": 10,
+        "seed": 2031,
+        "batch_size": 10
+      },
+      "response": {
+        "error": {
+          "code": "NOSQL_UNAVAILABLE",
+          "message": "MongoDB no esta disponible o rechazo la operacion",
+          "request_id": "req-simmxif3may"
+        }
+      },
+      "error": null
+    },
+    "full": {
+      "http_status": 503,
+      "duration_ms": 3682,
+      "request": {
+        "users": 2,
+        "products": 2,
+        "orders": 2,
+        "addresses": 2,
+        "reviews": 2,
+        "tracking": 2,
+        "seed": 2036,
+        "batch_size": 5
+      },
+      "response": {
+        "error": {
+          "code": "NOSQL_UNAVAILABLE",
+          "message": "MongoDB no esta disponible o rechazo la operacion",
+          "request_id": "req-simmxif3may"
+        }
+      },
+      "error": null
+    },
+    "statistics_after": {
+      "generated_at": "2026-12-11T03:19:57.810Z",
+      "sql": {
+        "users": 30,
+        "users_by_role": {
+          "admin": 1,
+          "buyer": 3,
+          "common": 20,
+          "seller": 4,
+          "superadmin": 1,
+          "support": 1
+        },
+        "products": 16,
+        "stock_units": 3886,
+        "categories": 1,
+        "orders": 16,
+        "orders_by_status": {
+          "Accepted": 3,
+          "Delivered": 8,
+          "Pending": 1,
+          "Preparing": 2,
+          "Returned": 2
+        },
+        "order_items": 26,
+        "address_mirrors": 0,
+        "audit_events": 51
+      },
+      "nosql": {
+        "status": "up",
+        "addresses": 0,
+        "reviews": 12,
+        "shipment_tracking": 0,
+        "logs": 127
+      },
+      "jobs": [
+        {
+          "job_id": "sim-mxif3y03-d3236c4e",
+          "type": "users",
+          "status": "SUCCESS",
+          "actor_id": 1,
+          "actor_role": "superadmin",
+          "seed": 4242,
+          "requested": {
+            "count": 3,
+            "role": "common",
+            "seed": 4242,
+            "batch_size": 3
+          },
+          "created": {
+            "users": 3,
+            "people": 3,
+            "roles": {
+              "common": 3
+            },
+            "sample_ids": [
+              28,
+              29,
+              30
+            ]
+          },
+          "error": null,
+          "started_at": "2026-12-11T03:19:56.643Z",
+          "duration_ms": 659,
+          "finished_at": "2026-12-11T03:19:57.302Z"
+        },
+        {
+          "job_id": "sim-mxif3xa5-0e111221",
+          "type": "users",
+          "status": "SUCCESS",
+          "actor_id": 1,
+          "actor_role": "superadmin",
+          "seed": 4242,
+          "requested": {
+            "count": 3,
+            "role": "common",
+            "seed": 4242,
+            "batch_size": 3
+          },
+          "created": {
+            "users": 3,
+            "people": 3,
+            "roles": {
+              "common": 3
+            },
+            "sample_ids": [
+              25,
+              26,
+              27
+            ]
+          },
+          "error": null,
+          "started_at": "2026-12-11T03:19:55.709Z",
+          "duration_ms": 646,
+          "finished_at": "2026-12-11T03:19:56.355Z"
+        },
+        {
+          "job_id": "sim-mxif3ug3-6811c8c6",
+          "type": "full",
+          "status": "ERROR",
+          "actor_id": 1,
+          "actor_role": "superadmin",
+          "seed": 2036,
+          "requested": {
+            "users": 2,
+            "products": 2,
+            "orders": 2,
+            "addresses": 2,
+            "reviews": 2,
+            "tracking": 2,
+            "seed": 2036,
+            "batch_size": 5
+          },
+          "created": {},
+          "error": {
+            "code": 121,
+            "message": "Document failed validation"
+          },
+          "started_at": "2026-12-11T03:19:52.035Z",
+          "duration_ms": 3420
+        },
+        {
+          "job_id": "sim-mxif3u1k-e65d7973",
+          "type": "shipment-tracking",
+          "status": "ERROR",
+          "actor_id": 1,
+          "actor_role": "superadmin",
+          "seed": 2031,
+          "requested": {
+            "count": 10,
+            "seed": 2031,
+            "batch_size": 10
+          },
+          "created": {},
+          "error": {
+            "code": 121,
+            "message": "Document failed validation"
+          },
+          "started_at": "2026-12-11T03:19:51.512Z",
+          "duration_ms": 238
+        },
+        {
+          "job_id": "sim-mxif3tg7-a8e395eb",
+          "type": "reviews",
+          "status": "SUCCESS",
+          "actor_id": 1,
+          "actor_role": "superadmin",
+          "seed": 2030,
+          "requested": {
+            "count": 10,
+            "seed": 2030,
+            "batch_size": 10
+          },
+          "created": {
+            "reviews": 10,
+            "skipped_duplicates": 0,
+            "verified_reviews": 1
+          },
+          "error": null,
+          "started_at": "2026-12-11T03:19:50.743Z",
+          "duration_ms": 505,
+          "finished_at": "2026-12-11T03:19:51.248Z"
+        },
+        {
+          "job_id": "sim-mxif3s66-6cbb681a",
+          "type": "addresses",
+          "status": "ERROR",
+          "actor_id": 1,
+          "actor_role": "superadmin",
+          "seed": 2029,
+          "requested": {
+            "count": 10,
+            "seed": 2029,
+            "batch_size": 10
+          },
+          "created": {},
+          "error": {
+            "code": 121,
+            "message": "Document failed validation"
+          },
+          "started_at": "2026-12-11T03:19:49.086Z",
+          "duration_ms": 1419
+        },
+        {
+          "job_id": "sim-mxif3owk-61506dd6",
+          "type": "orders",
+          "status": "SUCCESS",
+          "actor_id": 1,
+          "actor_role": "superadmin",
+          "seed": 2028,
+          "requested": {
+            "count": 10,
+            "seed": 2028,
+            "batch_size": 10
+          },
+          "created": {
+            "orders": 10,
+            "order_items": 18,
+            "sample_ids": [
+              5,
+              6,
+              7,
+              8,
+              9
+            ]
+          },
+          "error": null,
+          "started_at": "2026-12-11T03:19:44.852Z",
+          "duration_ms": 3959,
+          "finished_at": "2026-12-11T03:19:48.811Z"
+        },
+        {
+          "job_id": "sim-mxif3o2z-bc521739",
+          "type": "products",
+          "status": "SUCCESS",
+          "actor_id": 1,
+          "actor_role": "superadmin",
+          "seed": 2027,
+          "requested": {
+            "count": 10,
+            "seed": 2027,
+            "batch_size": 10
+          },
+          "created": {
+            "products": 10,
+            "product_seller_links": 10,
+            "product_category_links": 10,
+            "sample_ids": [
+              5,
+              6,
+              7,
+              8,
+              9
+            ]
+          },
+          "error": null,
+          "started_at": "2026-12-11T03:19:43.788Z",
+          "duration_ms": 806,
+          "finished_at": "2026-12-11T03:19:44.594Z"
+        },
+        {
+          "job_id": "sim-mxif3nb0-11ef860c",
+          "type": "users",
+          "status": "SUCCESS",
+          "actor_id": 1,
+          "actor_role": "superadmin",
+          "seed": 2026,
+          "requested": {
+            "count": 10,
+            "seed": 2026,
+            "batch_size": 10
+          },
+          "created": {
+            "users": 10,
+            "people": 10,
+            "roles": {
+              "common": 10
+            },
+            "sample_ids": [
+              13,
+              14,
+              15,
+              16,
+              17
+            ]
+          },
+          "error": null,
+          "started_at": "2026-12-11T03:19:42.780Z",
+          "duration_ms": 667,
+          "finished_at": "2026-12-11T03:19:43.447Z"
+        },
+        {
+          "job_id": "sim-mxif3hgy-a9b4ea40",
+          "type": "full",
+          "status": "ERROR",
+          "actor_id": 1,
+          "actor_role": "superadmin",
+          "seed": 107,
+          "requested": {
+            "users": 1,
+            "products": 1,
+            "orders": 1,
+            "addresses": 1,
+            "reviews": 1,
+            "tracking": 1,
+            "seed": 107,
+            "batch_size": 2
+          },
+          "created": {},
+          "error": {
+            "code": 121,
+            "message": "Document failed validation"
+          },
+          "started_at": "2026-12-11T03:19:35.218Z",
+          "duration_ms": 2828
+        }
+      ],
+      "invalid_references": {
+        "addresses_without_user": 0,
+        "review_users_without_user": 0,
+        "reviews_without_product": 0,
+        "tracking_without_order": 0
+      }
+    },
+    "jobs": {
+      "users": "sim-mxif3nb0-11ef860c",
+      "products": "sim-mxif3o2z-bc521739",
+      "orders": "sim-mxif3owk-61506dd6",
+      "addresses": null,
+      "reviews": "sim-mxif3tg7-a8e395eb",
+      "tracking": null,
+      "full": null
+    }
+  }
+}

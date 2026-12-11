@@ -1,0 +1,135 @@
+{
+  "generated_at": "2026-12-11T04:32:06.284Z",
+  "host": "5.183.9.45",
+  "ports": {
+    "postgres": 40456,
+    "pgadmin": 40458,
+    "mongodb": 40459,
+    "mongoExpress": 40460,
+    "graphql": 40461,
+    "api": 40462,
+    "graphqlEnhanced": 40463
+  },
+  "totals": {
+    "pass": 13,
+    "warn": 2,
+    "fail": 0
+  },
+  "checks": [
+    {
+      "check": "PostgreSQL",
+      "status": "PASS",
+      "detail": "TCP 40456 abierto",
+      "url": null
+    },
+    {
+      "check": "MongoDB",
+      "status": "PASS",
+      "detail": "TCP 40459 abierto",
+      "url": null
+    },
+    {
+      "check": "pgAdmin",
+      "status": "PASS",
+      "detail": "HTTP 401",
+      "url": null
+    },
+    {
+      "check": "Mongo Express",
+      "status": "PASS",
+      "detail": "HTTP 401",
+      "url": null
+    },
+    {
+      "check": "GraphQL heredado",
+      "status": "PASS",
+      "detail": "HTTP 200; esquema: Unidad 2 clasico (user_id manual)",
+      "url": "http://5.183.9.45:40461/graphql"
+    },
+    {
+      "check": "GraphQL addReview",
+      "status": "WARN",
+      "detail": "devuelve Review; offset=false",
+      "url": null
+    },
+    {
+      "check": "GraphQL lectura",
+      "status": "PASS",
+      "detail": "lectura publica OK (1 documento(s))",
+      "url": null
+    },
+    {
+      "check": "GraphQL mejorado 40463",
+      "status": "PASS",
+      "detail": "HTTP 200; esquema: API hibrida (JWT)",
+      "url": "http://5.183.9.45:40463/graphql"
+    },
+    {
+      "check": "API REST",
+      "status": "PASS",
+      "detail": "HTTP 200; {\"status\":\"ok\",\"service\":\"ecommerce-hybrid-api\",\"version\":\"1.0.0\",\"environment\":\"production\",\"uptime_seconds\":216,\"timestamp\":\"2026-12-11T04:32:04.368Z\",\"latency_ms\":6,\"dependencie...",
+      "url": "http://5.183.9.45:40462/health"
+    },
+    {
+      "check": "API HTTPS",
+      "status": "PASS",
+      "detail": "HTTP 200",
+      "url": "https://proyectos-integradores-7b-itiid.tech/health"
+    },
+    {
+      "check": "Swagger UI",
+      "status": "PASS",
+      "detail": "HTTP 301 -> /docs/",
+      "url": "https://proyectos-integradores-7b-itiid.tech/docs"
+    },
+    {
+      "check": "OpenAPI",
+      "status": "PASS",
+      "detail": "64 rutas, 105 operaciones",
+      "url": "https://proyectos-integradores-7b-itiid.tech/openapi.json"
+    },
+    {
+      "check": "GraphQL HTTPS",
+      "status": "PASS",
+      "detail": "HTTP 200; esquema: API hibrida (JWT)",
+      "url": "https://proyectos-integradores-7b-itiid.tech/graphql"
+    },
+    {
+      "check": "DNS api.proyectos-integradores-7b-itiid.tech",
+      "status": "WARN",
+      "detail": "ENOTFOUND (sin registro A/IPv4)",
+      "url": null
+    },
+    {
+      "check": "DNS proyectos-integradores-7b-itiid.tech",
+      "status": "PASS",
+      "detail": "5.183.9.45",
+      "url": null
+    }
+  ],
+  "graphql": {
+    "legacy": {
+      "typename": "Query",
+      "schema": "Unidad 2 clasico (user_id manual)",
+      "hasOffset": false,
+      "mutationReturn": "Review"
+    },
+    "enhanced": {
+      "typename": "Query",
+      "schema": "API hibrida (JWT)"
+    }
+  },
+  "api": {
+    "url": "http://5.183.9.45:40462",
+    "status": 200
+  },
+  "public": {
+    "url": "https://proyectos-integradores-7b-itiid.tech",
+    "health": 200,
+    "swagger": 301,
+    "openapi": {
+      "paths": 64
+    },
+    "graphql": "Query"
+  }
+}

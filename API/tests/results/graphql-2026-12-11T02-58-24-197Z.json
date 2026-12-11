@@ -1,0 +1,188 @@
+{
+  "run_id": "gqlmxiec8c6",
+  "generated_at": "2026-12-11T02:58:24.200Z",
+  "graphql_url": "http://127.0.0.1:40463/graphql",
+  "api_url": "http://127.0.0.1:40462",
+  "totals": {
+    "pass": 8,
+    "fail": 0,
+    "skip": 1
+  },
+  "checks": [
+    {
+      "name": "GET /health GraphQL",
+      "status": "PASS",
+      "detail": "status=ok mongo=up sql=up",
+      "evidence": null
+    },
+    {
+      "name": "Login REST buyer para JWT",
+      "status": "PASS",
+      "detail": "buyer@demo.mx / buyer",
+      "evidence": null
+    },
+    {
+      "name": "Producto para la resena",
+      "status": "PASS",
+      "detail": "ID 16",
+      "evidence": null
+    },
+    {
+      "name": "GQL-01 getReviewsByProduct",
+      "status": "PASS",
+      "detail": "0 resenas",
+      "evidence": null
+    },
+    {
+      "name": "GQL-02 addReview sin JWT denegada",
+      "status": "PASS",
+      "detail": "La mutacion addReview requiere Authorization: Bearer <JWT>",
+      "evidence": null
+    },
+    {
+      "name": "GQL-02 addReview con JWT buyer",
+      "status": "PASS",
+      "detail": "true Resena creada",
+      "evidence": null
+    },
+    {
+      "name": "Lectura cruzada GraphQL (user_id del JWT)",
+      "status": "PASS",
+      "detail": "1 resena(s) del buyer en GraphQL",
+      "evidence": null
+    },
+    {
+      "name": "Lectura cruzada REST de resenas",
+      "status": "PASS",
+      "detail": "1 resenas por REST",
+      "evidence": null
+    },
+    {
+      "name": "Auditoria de resenas en col_logs",
+      "status": "SKIP",
+      "detail": "HTTP 403",
+      "evidence": null
+    }
+  ],
+  "evidence": {
+    "health": {
+      "status": 200,
+      "ok": true,
+      "body": {
+        "status": "ok",
+        "service": "graphql",
+        "mongodb": "up",
+        "postgresql": "up"
+      },
+      "text": "",
+      "duration_ms": 164
+    },
+    "query": {
+      "status": 200,
+      "ok": true,
+      "body": {
+        "data": {
+          "getReviewsByProduct": []
+        }
+      },
+      "text": "",
+      "duration_ms": 74
+    },
+    "mutation_denied": {
+      "status": 200,
+      "ok": true,
+      "body": {
+        "errors": [
+          {
+            "message": "La mutacion addReview requiere Authorization: Bearer <JWT>",
+            "code": "INTERNAL_SERVER_ERROR",
+            "path": [
+              "addReview"
+            ]
+          }
+        ],
+        "data": null
+      },
+      "text": "",
+      "duration_ms": 19
+    },
+    "mutation_allowed": {
+      "status": 200,
+      "ok": true,
+      "body": {
+        "data": {
+          "addReview": {
+            "_id": "6b1b66d0dc55eafb5d6839a1",
+            "success": true,
+            "message": "Resena creada"
+          }
+        }
+      },
+      "text": "",
+      "duration_ms": 29
+    },
+    "query_after": {
+      "status": 200,
+      "ok": true,
+      "body": {
+        "data": {
+          "getReviewsByProduct": [
+            {
+              "_id": "6b1b66d0dc55eafb5d6839a1",
+              "product_id": 16,
+              "user_id": 5,
+              "rating": 5,
+              "title": null,
+              "comment": "Resena GraphQL gqlmxiec8c6",
+              "status": "active",
+              "created_at": "2026-12-11T02:58:24.169Z"
+            }
+          ]
+        }
+      },
+      "text": "",
+      "duration_ms": 10
+    },
+    "rest_reviews": {
+      "status": 200,
+      "ok": true,
+      "body": {
+        "data": [
+          {
+            "id": "6b1b66d0dc55eafb5d6839a1",
+            "product_id": 16,
+            "user_id": 5,
+            "rating": 5,
+            "title": null,
+            "comment": "Resena GraphQL gqlmxiec8c6",
+            "verified_purchase": false,
+            "status": "active",
+            "created_at": "2026-12-11T02:58:24.169Z",
+            "updated_at": "2026-12-11T02:58:24.169Z"
+          }
+        ],
+        "meta": {
+          "page": 1,
+          "limit": 50,
+          "total": 1,
+          "pages": 1
+        }
+      },
+      "text": "",
+      "duration_ms": 8
+    },
+    "logs": {
+      "status": 403,
+      "ok": false,
+      "body": {
+        "error": {
+          "code": "FORBIDDEN",
+          "message": "Solo superadmin, admin o support pueden consultar las bitacoras",
+          "request_id": "req-389b1127-b0a4-437a-a7bb-997094cb888e"
+        }
+      },
+      "text": "",
+      "duration_ms": 4
+    }
+  }
+}

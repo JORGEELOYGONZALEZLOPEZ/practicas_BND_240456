@@ -1,0 +1,232 @@
+# ============================================================================
+# Stack completo LOCAL: manual de la Unidad 2 + API de la Unidad 3.
+#
+#   Copy-Item .env.stack.example .env.stack
+#   # edita contrasenas y JWT_SECRET
+#   docker compose --env-file .env.stack -f docker-compose.stack.yml up -d --build
+#
+# Servicios y puertos (los mismos del manual):
+#   PostgreSQL   40456
+#   pgAdmin      40458
+#   MongoDB      40459
+#   Mongo Express 40460
+#   GraphQL      40461
+#   API REST     40462
+#
+# Es OPCIONAL: docker-compose.yml levanta solo API + PostgreSQL + MongoDB y
+# docker-compose.vps.yml se usa en el VPS, donde el stack del manual ya existe.
+# No mezcles este compose con los otros dos sobre los mismos puertos.
+# ============================================================================
+name: ecommerce-hybrid-stack
+
+services:
+  postgres_db:
+    image: postgres:16-alpine
+    container_name: ecommerce_stack_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-admin_pg}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Define POSTGRES_PASSWORD en .env.stack}
+      POSTGRES_DB: ${POSTGRES_DB:-ecommerce_sql}
+      POSTGRES_INITDB_ARGS: "--encoding=UTF8"
+      TZ: ${TZ:-America/Mexico_City}
+    ports:
+      - "${POSTGRES_PORT:-40456}:5432"
+    volumes:
+      - postgres_stack_data:/var/lib/postgresql/data
+      - ./sql:/docker-entrypoint-initdb.d:ro
+    networks:
+      - ecommerce_stack_net
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U "$${POSTGRES_USER}" -d "$${POSTGRES_DB}"
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 15s
+
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: ecommerce_stack_pgadmin
+    restart: unless-stopped
+    environment:
+      PGADMIN_DEFAULT_EMAIL: ${PGADMIN_EMAIL:-admin@utxj.edu.mx}
+      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_PASSWORD:?Define PGADMIN_PASSWORD en .env.stack}
+      PGADMIN_CONFIG_SERVER_MODE: "False"
+      PGADMIN_CONFIG_ENHANCED_COOKIE_PROTECTION: "False"
+      PGADMIN_CONFIG_WTF_CSRF_CHECK_DEFAULT: "False"
+      PGADMIN_CONFIG_SESSION_COOKIE_SECURE: "False"
+      PGADMIN_CONFIG_SESSION_COOKIE_SAMESITE: "'Lax'"
+    ports:
+      - "${PGADMIN_PORT:-40458}:80"
+    volumes:
+      - pgadmin_stack_data:/var/lib/pgadmin
+    depends_on:
+      postgres_db:
+        condition: service_healthy
+    networks:
+      - ecommerce_stack_net
+
+  mongodb:
+    image: mongo:7
+    container_name: ecommerce_stack_mongodb
+    restart: unless-stopped
+    command: ["--auth"]
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_INITDB_ROOT_USERNAME:-superadmin_root}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_INITDB_ROOT_PASSWORD:?Define MONGO_INITDB_ROOT_PASSWORD en .env.stack}
+      MONGO_INITDB_DATABASE: ${MONGO_DB_NAME:-ecommerce_nosql}
+      MONGO_DB_NAME: ${MONGO_DB_NAME:-ecommerce_nosql}
+      MONGO_APP_USER: ${MONGO_APP_USER:-api_ecommerce}
+      MONGO_APP_PASSWORD: ${MONGO_APP_PASSWORD:-CAMBIAR_PASSWORD_API_MONGO}
+      MONGO_GRAPHQL_USER: ${MONGO_GRAPHQL_USER:-graphql_ecommerce}
+      MONGO_GRAPHQL_PASSWORD: ${MONGO_GRAPHQL_PASSWORD:-CAMBIAR_PASSWORD_GRAPHQL_MONGO}
+      TZ: ${TZ:-America/Mexico_City}
+    ports:
+      - "${MONGO_PORT:-40459}:27017"
+    volumes:
+      - mongo_stack_data:/data/db
+      # Solo scripts de inicializacion (no los tests 06/07).
+      - ./mongodb/01_users_roles.js:/docker-entrypoint-initdb.d/01_users_roles.js:ro
+      - ./mongodb/02_collections_schemas.js:/docker-entrypoint-initdb.d/02_collections_schemas.js:ro
+      - ./mongodb/03_seed_data.js:/docker-entrypoint-initdb.d/03_seed_data.js:ro
+      - ./mongodb/04_indexes.js:/docker-entrypoint-initdb.d/04_indexes.js:ro
+      - ./mongodb/05_views.js:/docker-entrypoint-initdb.d/05_views.js:ro
+    networks:
+      - ecommerce_stack_net
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - >
+          mongosh "mongodb://$${MONGO_INITDB_ROOT_USERNAME}:$${MONGO_INITDB_ROOT_PASSWORD}@localhost:27017/admin"
+          --quiet --eval "db.adminCommand('ping').ok"
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+
+  mongo-express:
+    image: mongo-express:latest
+    container_name: ecommerce_stack_mongo_express
+    restart: unless-stopped
+    environment:
+      ME_CONFIG_MONGODB_ADMINUSERNAME: ${MONGO_INITDB_ROOT_USERNAME:-superadmin_root}
+      ME_CONFIG_MONGODB_ADMINPASSWORD: ${MONGO_INITDB_ROOT_PASSWORD:?Define MONGO_INITDB_ROOT_PASSWORD en .env.stack}
+      ME_CONFIG_MONGODB_URL: mongodb://${MONGO_INITDB_ROOT_USERNAME:-superadmin_root}:${MONGO_INITDB_ROOT_PASSWORD}@mongodb:27017/
+      ME_CONFIG_BASICAUTH_USERNAME: ${ME_CONFIG_BASICAUTH_USERNAME:-admin_express}
+      ME_CONFIG_BASICAUTH_PASSWORD: ${ME_CONFIG_BASICAUTH_PASSWORD:?Define ME_CONFIG_BASICAUTH_PASSWORD en .env.stack}
+    ports:
+      - "${ME_PORT:-40460}:8081"
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    networks:
+      - ecommerce_stack_net
+
+  graphql:
+    build:
+      context: ./graphql
+      dockerfile: Dockerfile
+    container_name: ecommerce_stack_graphql
+    restart: unless-stopped
+    env_file:
+      - .env.stack
+    environment:
+      NODE_ENV: production
+      GRAPHQL_PORT: 4000
+      GRAPHQL_JWT_SECRET: ${JWT_SECRET:?Define JWT_SECRET en .env.stack}
+      JWT_ISSUER: ${JWT_ISSUER:-ecommerce-hybrid-api}
+      GRAPHQL_ALLOWED_ORIGINS: ${GRAPHQL_ALLOWED_ORIGINS:-*}
+      MONGO_URI: mongodb://${MONGO_INITDB_ROOT_USERNAME:-superadmin_root}:${MONGO_INITDB_ROOT_PASSWORD}@mongodb:27017/${MONGO_DB_NAME:-ecommerce_nosql}?authSource=admin
+      MONGO_DB_NAME: ${MONGO_DB_NAME:-ecommerce_nosql}
+      POSTGRES_HOST: postgres_db
+      POSTGRES_PORT: 5432
+      POSTGRES_DB: ${POSTGRES_DB:-ecommerce_sql}
+      POSTGRES_USER: ${POSTGRES_USER:-admin_pg}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_SCHEMA: ${POSTGRES_SCHEMA:-ecommerce}
+      POSTGRES_SSL: "false"
+    ports:
+      - "${GRAPHQL_PORT:-40461}:4000"
+    depends_on:
+      postgres_db:
+        condition: service_healthy
+      mongodb:
+        condition: service_healthy
+    networks:
+      - ecommerce_stack_net
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:4000/health').then((r) => process.exit(r.status === 200 ? 0 : 1)).catch(() => process.exit(1))"
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ecommerce_stack_api
+    restart: unless-stopped
+    env_file:
+      - .env.stack
+    environment:
+      NODE_ENV: production
+      PORT: 4000
+      POSTGRES_HOST: postgres_db
+      POSTGRES_PORT: 5432
+      POSTGRES_DB: ${POSTGRES_DB:-ecommerce_sql}
+      POSTGRES_USER: ${POSTGRES_USER:-admin_pg}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_SCHEMA: ${POSTGRES_SCHEMA:-ecommerce}
+      POSTGRES_SSL: "false"
+      MONGO_URI: mongodb://${MONGO_INITDB_ROOT_USERNAME:-superadmin_root}:${MONGO_INITDB_ROOT_PASSWORD}@mongodb:27017/${MONGO_DB_NAME:-ecommerce_nosql}?authSource=admin
+      MONGO_DB_NAME: ${MONGO_DB_NAME:-ecommerce_nosql}
+      JWT_SECRET: ${JWT_SECRET:?Define JWT_SECRET en .env.stack}
+      JWT_EXPIRES_IN: ${JWT_EXPIRES_IN:-2h}
+      JWT_ISSUER: ${JWT_ISSUER:-ecommerce-hybrid-api}
+      CORS_ORIGIN: ${CORS_ORIGIN:-*}
+      SWAGGER_ENABLED: ${SWAGGER_ENABLED:-true}
+      AUDIT_ENABLED: ${AUDIT_ENABLED:-true}
+      AUDIT_LOG_READS: ${AUDIT_LOG_READS:-true}
+      SEED_PASSWORD: ${SEED_PASSWORD:-Demo1234!}
+      SIMULATION_MAX_COUNT: ${SIMULATION_MAX_COUNT:-5000}
+      SIMULATION_MAX_BATCH: ${SIMULATION_MAX_BATCH:-500}
+      SIMULATION_JOB_RETENTION: ${SIMULATION_JOB_RETENTION:-200}
+    ports:
+      - "${API_HOST_PORT:-40462}:4000"
+    depends_on:
+      postgres_db:
+        condition: service_healthy
+      mongodb:
+        condition: service_healthy
+    networks:
+      - ecommerce_stack_net
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:4000/health').then((r) => process.exit(r.status === 200 ? 0 : 1)).catch(() => process.exit(1))"
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+volumes:
+  postgres_stack_data:
+    name: ecommerce_stack_postgres_data
+  mongo_stack_data:
+    name: ecommerce_stack_mongo_data
+  pgadmin_stack_data:
+    name: ecommerce_stack_pgadmin_data
+
+networks:
+  ecommerce_stack_net:
+    name: ecommerce_stack_network
+    driver: bridge

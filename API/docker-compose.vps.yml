@@ -1,0 +1,147 @@
+# ============================================================================
+# Despliegue de la API REST hibrida en el VPS existente.
+#
+# Este compose NO crea PostgreSQL ni MongoDB: se conecta a los servicios que
+# ya estan levantados en el VPS (Unidades 1 y 2).
+#
+#   1. Copia .env.vps.example como .env.vps y completa credenciales.
+#   2. docker compose -f docker-compose.vps.yml config --quiet
+#   3. docker compose -f docker-compose.vps.yml up -d --build
+#   4. docker compose -f docker-compose.vps.yml ps
+#
+# El valor por defecto de POSTGRES_HOST/MONGO_URI en .env.vps.example usa
+# host.docker.internal, que apunta al host del VPS. Si la API se une a la red
+# de los contenedores existentes, cambia el host por el nombre del contenedor.
+# ============================================================================
+name: ecommerce-hybrid-api-vps
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: ${API_IMAGE:-ecommerce-hybrid-api:1.0.0}
+    container_name: ${API_CONTAINER_NAME:-ecommerce_api_vps}
+    restart: unless-stopped
+    env_file:
+      - .env.vps
+    environment:
+      NODE_ENV: production
+      PORT: 4000
+    ports:
+      # Puerto publico de la API. El proxy inverso (Caddy/Nginx) apunta aqui.
+      - "${API_HOST_PORT:-40462}:4000"
+    extra_hosts:
+      # Permite llegar a los puertos publicados por los otros contenedores.
+      - "host.docker.internal:host-gateway"
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:4000/health').then((r) => process.exit(r.status === 200 ? 0 : 1)).catch(() => process.exit(1))"
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 25s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+
+  # ==========================================================================
+  # Caddy: terminador HTTPS con certificado Let's Encrypt.
+  #
+  #   docker compose --env-file .env.vps -f docker-compose.vps.yml up -d
+  #
+  # Publica 80/443 y enruta /graphql al servicio GraphQL mejorado. Los
+  # certificados se guardan en el volumen caddy_data para no pedirlos de nuevo
+  # al reiniciar. Si el VPS ya tiene un proxy en 80/443, elimina este servicio
+  # y apunta el proxy existente a 127.0.0.1:40462 y 127.0.0.1:40463.
+  # ==========================================================================
+  caddy:
+    image: caddy:2-alpine
+    container_name: ${CADDY_CONTAINER_NAME:-ecommerce_caddy_vps}
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./deploy/Caddyfile.vps:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - api
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  # ==========================================================================
+  # GraphQL mejorado de la Unidad 3 (opcional, perfil "graphql").
+  #
+  # No reemplaza al GraphQL heredado de la Unidad 2 (40461): publica el 40463.
+  # Exige JWT, deriva user_id del token y expone addReview -> ReviewResult.
+  # Comparte MongoDB/PostgreSQL y el mismo JWT_SECRET que la API.
+  #
+  #   docker compose -f docker-compose.vps.yml --profile graphql up -d --build
+  # ==========================================================================
+  graphql:
+    profiles: ["graphql"]
+    build:
+      context: ./graphql
+      dockerfile: Dockerfile
+    image: ${GRAPHQL_IMAGE:-ecommerce-graphql-api:1.0.0}
+    container_name: ${GRAPHQL_CONTAINER_NAME:-ecommerce_graphql_vps}
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      GRAPHQL_PORT: 4000
+      GRAPHQL_INTROSPECTION: ${GRAPHQL_INTROSPECTION:-false}
+      GRAPHQL_ALLOWED_ORIGINS: ${GRAPHQL_ALLOWED_ORIGINS:-https://api.proyectos-integradores-7b-itiid.tech}
+      GRAPHQL_JWT_SECRET: ${GRAPHQL_JWT_SECRET:?Define GRAPHQL_JWT_SECRET en .env.vps}
+      JWT_ISSUER: ${JWT_ISSUER:-ecommerce-hybrid-api}
+      MONGO_URI: ${MONGO_URI:?Define MONGO_URI en .env.vps}
+      MONGO_DB_NAME: ${MONGO_DB_NAME:-ecommerce_nosql}
+      MONGO_TIMEOUT_MS: ${MONGO_TIMEOUT_MS:-5000}
+      POSTGRES_HOST: ${POSTGRES_HOST:-host.docker.internal}
+      POSTGRES_PORT: ${POSTGRES_PORT:-40456}
+      POSTGRES_DB: ${POSTGRES_DB:-ecommerce_sql}
+      POSTGRES_USER: ${POSTGRES_USER:-ecommerce_api}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Define POSTGRES_PASSWORD en .env.vps}
+      POSTGRES_SCHEMA: ${POSTGRES_SCHEMA:-ecommerce}
+      POSTGRES_SSL: "false"
+    ports:
+      - "${GRAPHQL_HOST_PORT:-40463}:4000"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:4000/health').then((r) => process.exit(r.status === 200 ? 0 : 1)).catch(() => process.exit(1))"
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 25s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  caddy_data:
+  caddy_config:

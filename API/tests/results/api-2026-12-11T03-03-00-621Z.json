@@ -1,0 +1,844 @@
+{
+  "run_id": "tmxiei3qh",
+  "base_url": "http://127.0.0.1:40462",
+  "started_at": "2026-12-11T03:03:00.623Z",
+  "totals": {
+    "pass": 71,
+    "fail": 0,
+    "skip": 1,
+    "warn": 0
+  },
+  "state": {
+    "category_id": 1,
+    "product_id": 1,
+    "order_id": 1,
+    "request_id": "req-tmxiei3qh"
+  },
+  "checks": [
+    {
+      "name": "GET /health",
+      "status": "PASS",
+      "http_status": 200,
+      "expected": 200,
+      "duration_ms": 87,
+      "url": "http://127.0.0.1:40462/health",
+      "error": null,
+      "detail": null,
+      "evidence": null
+    },
+    {
+      "name": "GET /api/v1/health",
+      "status": "PASS",
+      "http_status": 200,
+      "expected": 200,
+      "duration_ms": 11,
+      "url": "http://127.0.0.1:40462/api/v1/health",
+      "error": null,
+      "detail": null,
+      "evidence": null
+    },
+    {
+      "name": "GET / (raiz informativa)",
+      "status": "PASS",
+      "http_status": 200,
+      "expected": 200,
+      "duration_ms": 13,
+      "url": "http://127.0.0.1:40462/api/v1/",
+      "error": null,
+      "detail": null,
+      "evidence": null
+    },
+    {
+      "name": "GET /docs (Swagger UI)",
+      "status": "PASS",
+      "http_status": 200,
+      "expected": 200,
+      "duration_ms": 12,
+      "url": "http://127.0.0.1:40462/docs",
+      "error": null,
+      "detail": null,
+      "evidence": null
+    },
+    {
+      "name": "GET /openapi.json",
+      "status": "PASS",
+      "http_status": 200,
+      "expected": 200,
+      "duration_ms": 11,
+      "url": "http://127.0.0.1:40462/openapi.json",
+      "error": null,
+      "detail": null,
+      "evidence": null
+    },
+    {
+      "name": "GET /usuarios sin token (401)",
+      "status": "PASS",
+      "http_status": 401,
+      "expected": 401,
+      "duration_ms": 6,
+      "url": "http://127.0.0.1:40462/api/v1/users",
+      "error": null,
+      "detail": null,
+      "evidence": null
+    },
+    {
+      "name": "GET /documento inexistente (404)",
+      "status": "PASS",
+      "http_status": 404,
+      "expected": [
+        404,
+        422
+      ],
+      "duration_ms": 16,
+      "url": "http://127.0.0.1:40462/api/v1/products/999999999/detail",
+      "error": null,
+      "detail": null,
+      "evidence": null
+    },
+    {
+      "name": "GET /catalogs/roles",
+      "status": "PASS",
+      "http_status": 200,
+      "expected": 200,
+      "duration_ms": 4,
+      "url": "http://127.0.0.1:40462/api/v1/catalogs/roles",
+      "error": null,
+      "detail": null,
+      "evidence": null
+    },
+    {
+      "name": "POST /auth/login credenciales invalidas (401)",
+      "status": "PASS",
+      "http_status": 401,
+      "expected": 401,
+      "duration_ms": 72,
+      "url": "http://127.0.0.1:40462/api/v1/auth/login",
+      "error": null,
+      "detail": null,
+      "evidence": null
+    },
+    {
+      "name": "POST /auth/login superadmin",
+      "status": "PASS",
+      "http_status": 200,
+      "expected": 200,
+      "duration_ms": 177,
+      "url": "http://127.0.0.1:40462/api/v1/auth/login",
+      "error": null,
+      "detail": null,
+      "evidence": null
+    },
+    {
+      "name": "POST /auth/login admin",
+      "status": "PASS",
+      "http_status": 200,
+      "expected": 200,
+      "duration_ms": 156,
+      "url": "http://127.0.0.1:40462/api/v1/auth/login",
+      "error": null,
+      "detail": null,
+      "evidence": null
+    },
+    {
+      "name": "POST /auth/login seller",
+      "status": "PASS",
+      "http_status": 200,
+      "expected": 200,
+      "duration_ms": 145,
+      "url": "http://127.0.0.1:40462/api/v1/auth/login",
+      "error": null,
+      "detail": null,
+      "evidence": null
+    },
+    {
+      "name": "POST /auth/login buyer",
+      "status": "PASS",
+      "http_status": 200,
+      "expected": 200,
+      "duration_ms": 147,
+      "url": "http://127.0.0.1:40462/api/v1/auth/login",
+      "error": null,
+      "detail": null,
+      "evidence": null
+    },
+    {
+      "name": "POST /auth/login support",
+      "status": "PASS",
+      "http_status": 200,
+      "expected": 200,
+      "duration_ms": 154,
+      "url": "http://127.0.0.1:40462/api/v1/auth/login",
+      "error": null,
+      "detail": null,
+      "evidence": null
+    },
+    {
+      "name": "POST /auth/login common",
+      "status": "PASS",
+      "http_status": 200,
+      "expected": 200,
+      "duration_ms": 147,
+      "url": "http://127.0.0.1:40462/api/v1/auth/login",
+      "error": null,
+      "detail": null,
+      "evidence": null
+    },
+    {
+      "name": "GET /auth/me superadmin",
+      "status": "PASS",
+      "http_status": 200,
+      "expected": 200,
+      "duration_ms": 13,
+      "url": "http://127.0.0.1:40462/api/v1/auth/me",
+      "error": null,
+      "detail": null,
+      "evidence": null
+    },
+    {
+      "name": "POST /auth/logout",
+      "status": "PASS",
+      "http_status": 200,
+      "expected": 200,
+      "duration_ms": 7,
+      "url": "http://127.0.0.1:40462/api/v1/auth/logout",
+      "error": null,
+      "detail": null,
+      "evidence": null
+    },
+    {
+      "name": "GET /users como buyer (403)",
+      "status": "PASS",
+      "http_status": 403,
+      "expected": 403,
+      "duration_ms": 5,
+      "url": "http://127.0.0.1:40462/api/v1/users",
+      "error": null,
+      "detail": null,
+      "evidence": null
+    },
+    {
+      "name": "AU-07 GET /users como support (200 lectura)",
+      "status": "PASS",
+      "http_status": 200,
+      "expected": 200,
+      "duration_ms": 115,
+      "url": "http://127.0.0.1:40462/api/v1/users?limit=5",
+      "error": null,
+      "detail": null,
+      "evidence": null
+    },
+    {
+      "name": "AU-07 PATCH /users como support (403 escritura)",
+      "status": "PASS",
+      "http_status": 403,
+      "expected": 403,
+      "duration_ms": 8,
+      "url": "http://127.0.0.1:40462/api/v1/users/5",
+      "error": null,
+      "detail": null,
+      "evidence": null
+    },
+    {
+      "name": "GET /users como admin (200)",
+      "status": "PASS",
+      "http_status": 200,
+      "expected": 200,
+      "duration_ms": 7,
+      "url": "http://127.0.0.1:40462/api/v1/users",
+      "error": null,
+      "detail": null,
+      "evidence": null
+    },
+    {
+      "name": "POST /categories como buyer (403)",
+      "status": "PASS",
+      "http_status": 403,
+      "expected": 403,
+      "duration_ms": 5,
+      "url": "http://127.0.0.1:40462/api/v1/categories",
+      "error": null,
+      "detail": null,
+      "evidence": null
+    },
+    {
+      "name": "GET /logs como buyer (403)",
+      "status": "PASS",
+      "http_status": 403,
+      "expected": 403,
+      "duration_ms": 4,
+      "url": "http://127.0.0.1:40462/api/v1/logs",
+      "error": null,
+      "detail": null,
+      "evidence": null
+    },
+    {
+      "name": "GET /logs como superadmin (200)",
+      "status": "PASS",
+      "http_status": 200,
+      "expected": 200,
+      "duration_ms": 17,
+      "url": "http://127.0.0.1:40462/api/v1/logs?limit=5",
+      "error": null,
+      "detail": null,
+      "evidence": null
+    },
+    {
+      "name": "POST /simulation/users como admin (403)",
+      "status": "PASS",
+      "http_status": 403,
+      "expected": 403,
+      "duration_ms": 5,
+      "url": "http://127.0.0.1:40462/api/v1/simulation/users",
+      "error": null,
+      "detail": null,
+      "evidence": null
+    },
+    {
+      "name": "SQL-01 POST /users admin (201)",
+      "status": "PASS",
+      "http_status": 201,
+      "expected": 201,
+      "duration_ms": 158,
+      "url": "http://127.0.0.1:40462/api/v1/users",
+      "error": null,
+      "detail": null,
+      "evidence": null
+    },
+    {
+      "name": "SQL-02 POST /users email duplicado (409)",
+      "status": "PASS",
+      "http_status": 409,
+      "expected": 409,
+      "duration_ms": 6,
+      "url": "http://127.0.0.1:40462/api/v1/users",
+      "error": null,
+      "detail": null,
+      "evidence": null
+    },
+    {
+      "name": "SQL-03 GET /users?email= (admin)",
+      "status": "PASS",
+      "http_status": 200,
+      "expected": 200,
+      "duration_ms": 7,
+      "url": "http://127.0.0.1:40462/api/v1/users?email=temporal-tmxiei3qh%40demo.mx",
+      "error": null,
+      "detail": null,
+      "evidence": null
+    },
+    {
+      "name": "SQL-04 PATCH /users/:id perfil propio",
+      "status": "PASS",
+      "http_status": 200,
+      "expected": 200,
+      "duration_ms": 19,
+      "url": "http://127.0.0.1:40462/api/v1/users/9",
+      "error": null,
+      "detail": null,
+      "evidence": null
+    },
+    {
+      "name": "AU-05 PATCH /users/:id intento de escalar rol (403)",
+      "status": "PASS",
+      "http_status": 403,
+      "expected": 403,
+      "duration_ms": 7,
+      "url": "http://127.0.0.1:40462/api/v1/users/9",
+      "error": null,
+      "detail": null,
+      "evidence": null
+    },
+    {
+      "name": "INT-01 GET /users/:id/profile",
+      "status": "PASS",
+      "http_status": 200,
+      "expected": 200,
+      "duration_ms": 12,
+      "url": "http://127.0.0.1:40462/api/v1/users/9/profile",
+      "error": null,
+      "detail": null,
+      "evidence": null
+    },
+    {
+      "name": "SQL-05 DELETE /users/:id admin",
+      "status": "PASS",
+      "http_status": 200,
+      "expected": 200,
+      "duration_ms": 10,
+      "url": "http://127.0.0.1:40462/api/v1/users/9",
+      "error": null,
+      "detail": null,
+      "evidence": null
+    },
+    {
+      "name": "POST /categories superadmin (201)",
+      "status": "PASS",
+      "http_status": 201,
+      "expected": 201,
+      "duration_ms": 11,
+      "url": "http://127.0.0.1:40462/api/v1/categories",
+      "error": null,
+      "detail": null,
+      "evidence": null
+    },
+    {
+      "name": "GET /categories?q=",
+      "status": "PASS",
+      "http_status": 200,
+      "expected": 200,
+      "duration_ms": 9,
+      "url": "http://127.0.0.1:40462/api/v1/categories?q=Categoria%20API%20tmxiei3qh",
+      "error": null,
+      "detail": null,
+      "evidence": null
+    },
+    {
+      "name": "POST /products seller (201)",
+      "status": "PASS",
+      "http_status": 201,
+      "expected": 201,
+      "duration_ms": 30,
+      "url": "http://127.0.0.1:40462/api/v1/products",
+      "error": null,
+      "detail": null,
+      "evidence": null
+    },
+    {
+      "name": "GET /products/:id/detail",
+      "status": "PASS",
+      "http_status": 200,
+      "expected": [
+        200,
+        404
+      ],
+      "duration_ms": 14,
+      "url": "http://127.0.0.1:40462/api/v1/products/1/detail",
+      "error": null,
+      "detail": null,
+      "evidence": null
+    },
+    {
+      "name": "PATCH /products/:id seller",
+      "status": "PASS",
+      "http_status": 200,
+      "expected": [
+        200,
+        404
+      ],
+      "duration_ms": 18,
+      "url": "http://127.0.0.1:40462/api/v1/products/1",
+      "error": null,
+      "detail": null,
+      "evidence": null
+    },
+    {
+      "name": "POST /products invalido (422)",
+      "status": "PASS",
+      "http_status": 422,
+      "expected": 422,
+      "duration_ms": 6,
+      "url": "http://127.0.0.1:40462/api/v1/products",
+      "error": null,
+      "detail": null,
+      "evidence": null
+    },
+    {
+      "name": "POST /orders buyer con Idempotency-Key (200/201)",
+      "status": "PASS",
+      "http_status": 201,
+      "expected": [
+        200,
+        201
+      ],
+      "duration_ms": 80,
+      "url": "http://127.0.0.1:40462/api/v1/orders",
+      "error": null,
+      "detail": null,
+      "evidence": null
+    },
+    {
+      "name": "POST /orders mismo Idempotency-Key (200 idempotente)",
+      "status": "PASS",
+      "http_status": 200,
+      "expected": 200,
+      "duration_ms": 10,
+      "url": "http://127.0.0.1:40462/api/v1/orders",
+      "error": null,
+      "detail": null,
+      "evidence": null
+    },
+    {
+      "name": "GET /orders/:id/detail",
+      "status": "PASS",
+      "http_status": 200,
+      "expected": [
+        200,
+        404
+      ],
+      "duration_ms": 133,
+      "url": "http://127.0.0.1:40462/api/v1/orders/1/detail",
+      "error": null,
+      "detail": null,
+      "evidence": null
+    },
+    {
+      "name": "PATCH /orders/:id/status buyer intenta aceptar (403)",
+      "status": "PASS",
+      "http_status": 403,
+      "expected": 403,
+      "duration_ms": 13,
+      "url": "http://127.0.0.1:40462/api/v1/orders/1/status",
+      "error": null,
+      "detail": null,
+      "evidence": null
+    },
+    {
+      "name": "PATCH /orders/:id/status seller acepta",
+      "status": "PASS",
+      "http_status": 200,
+      "expected": [
+        200,
+        202
+      ],
+      "duration_ms": 22,
+      "url": "http://127.0.0.1:40462/api/v1/orders/1/status",
+      "error": null,
+      "detail": null,
+      "evidence": null
+    },
+    {
+      "name": "PATCH /orders/:id/status transicion invalida (422)",
+      "status": "PASS",
+      "http_status": 422,
+      "expected": 422,
+      "duration_ms": 4,
+      "url": "http://127.0.0.1:40462/api/v1/orders/1/status",
+      "error": null,
+      "detail": null,
+      "evidence": null
+    },
+    {
+      "name": "GET /orders?limit=5",
+      "status": "PASS",
+      "http_status": 200,
+      "expected": 200,
+      "duration_ms": 12,
+      "url": "http://127.0.0.1:40462/api/v1/orders?limit=5",
+      "error": null,
+      "detail": null,
+      "evidence": null
+    },
+    {
+      "name": "POST /users/:id/addresses buyer",
+      "status": "PASS",
+      "http_status": 201,
+      "expected": 201,
+      "duration_ms": 25,
+      "url": "http://127.0.0.1:40462/api/v1/users/5/addresses",
+      "error": null,
+      "detail": null,
+      "evidence": null
+    },
+    {
+      "name": "NS-03 PATCH /users/:id/addresses/:id buyer",
+      "status": "PASS",
+      "http_status": 200,
+      "expected": 200,
+      "duration_ms": 14,
+      "url": "http://127.0.0.1:40462/api/v1/users/5/addresses/6b1b67e3b38055df53d33122",
+      "error": null,
+      "detail": null,
+      "evidence": null
+    },
+    {
+      "name": "GET /users/:id/addresses buyer",
+      "status": "PASS",
+      "http_status": 200,
+      "expected": 200,
+      "duration_ms": 7,
+      "url": "http://127.0.0.1:40462/api/v1/users/5/addresses",
+      "error": null,
+      "detail": null,
+      "evidence": null
+    },
+    {
+      "name": "POST /products/:id/reviews buyer",
+      "status": "PASS",
+      "http_status": 201,
+      "expected": [
+        201,
+        409
+      ],
+      "duration_ms": 24,
+      "url": "http://127.0.0.1:40462/api/v1/products/1/reviews",
+      "error": null,
+      "detail": null,
+      "evidence": null
+    },
+    {
+      "name": "GET /products/:id/reviews",
+      "status": "PASS",
+      "http_status": 200,
+      "expected": 200,
+      "duration_ms": 6,
+      "url": "http://127.0.0.1:40462/api/v1/products/1/reviews",
+      "error": null,
+      "detail": null,
+      "evidence": null
+    },
+    {
+      "name": "NS-07 PATCH /products/:pid/reviews/:id buyer",
+      "status": "PASS",
+      "http_status": 200,
+      "expected": 200,
+      "duration_ms": 11,
+      "url": "http://127.0.0.1:40462/api/v1/products/1/reviews/6b1b67e3b38055df53d33128",
+      "error": null,
+      "detail": null,
+      "evidence": null
+    },
+    {
+      "name": "POST /orders/:id/tracking seller",
+      "status": "PASS",
+      "http_status": 409,
+      "expected": [
+        201,
+        409
+      ],
+      "duration_ms": 6,
+      "url": "http://127.0.0.1:40462/api/v1/orders/1/tracking",
+      "error": null,
+      "detail": "seguimiento activo creado junto con el pedido; se reutiliza",
+      "evidence": null
+    },
+    {
+      "name": "GET /orders/:id/tracking",
+      "status": "PASS",
+      "http_status": 200,
+      "expected": 200,
+      "duration_ms": 7,
+      "url": "http://127.0.0.1:40462/api/v1/orders/1/tracking",
+      "error": null,
+      "detail": null,
+      "evidence": null
+    },
+    {
+      "name": "NS-11 PATCH /orders/:id/tracking/:id seller",
+      "status": "PASS",
+      "http_status": 200,
+      "expected": 200,
+      "duration_ms": 12,
+      "url": "http://127.0.0.1:40462/api/v1/orders/1/tracking/6b1b67e3b38055df53d33118",
+      "error": null,
+      "detail": null,
+      "evidence": null
+    },
+    {
+      "name": "NS-12 DELETE /orders/:id/tracking/:id seller",
+      "status": "SKIP",
+      "http_status": 403,
+      "expected": 200,
+      "duration_ms": 3,
+      "url": "http://127.0.0.1:40462/api/v1/orders/1/tracking/6b1b67e3b38055df53d33118",
+      "error": null,
+      "detail": null,
+      "evidence": null
+    },
+    {
+      "name": "DELETE /products/:pid/reviews/:id buyer",
+      "status": "PASS",
+      "http_status": 200,
+      "expected": 200,
+      "duration_ms": 9,
+      "url": "http://127.0.0.1:40462/api/v1/products/1/reviews/6b1b67e3b38055df53d33128",
+      "error": null,
+      "detail": null,
+      "evidence": null
+    },
+    {
+      "name": "DELETE /users/:id/addresses/:id buyer",
+      "status": "PASS",
+      "http_status": 200,
+      "expected": 200,
+      "duration_ms": 11,
+      "url": "http://127.0.0.1:40462/api/v1/users/5/addresses/6b1b67e3b38055df53d33122",
+      "error": null,
+      "detail": null,
+      "evidence": null
+    },
+    {
+      "name": "GET /logs/sql superadmin",
+      "status": "PASS",
+      "http_status": 200,
+      "expected": 200,
+      "duration_ms": 17,
+      "url": "http://127.0.0.1:40462/api/v1/logs/sql?limit=10",
+      "error": null,
+      "detail": null,
+      "evidence": null
+    },
+    {
+      "name": "GET /logs/nosql superadmin",
+      "status": "PASS",
+      "http_status": 200,
+      "expected": [
+        200,
+        503
+      ],
+      "duration_ms": 7,
+      "url": "http://127.0.0.1:40462/api/v1/logs/nosql?limit=10",
+      "error": null,
+      "detail": null,
+      "evidence": null
+    },
+    {
+      "name": "GET /logs combinado",
+      "status": "PASS",
+      "http_status": 200,
+      "expected": 200,
+      "duration_ms": 9,
+      "url": "http://127.0.0.1:40462/api/v1/logs?limit=10",
+      "error": null,
+      "detail": null,
+      "evidence": null
+    },
+    {
+      "name": "GET /logs/statistics",
+      "status": "PASS",
+      "http_status": 200,
+      "expected": 200,
+      "duration_ms": 10,
+      "url": "http://127.0.0.1:40462/api/v1/logs/statistics",
+      "error": null,
+      "detail": null,
+      "evidence": null
+    },
+    {
+      "name": "GET /logs/requests/:requestId (correlacion)",
+      "status": "PASS",
+      "http_status": 200,
+      "expected": [
+        200,
+        404
+      ],
+      "duration_ms": 15,
+      "url": "http://127.0.0.1:40462/api/v1/logs/requests/req-tmxiei3qh",
+      "error": null,
+      "detail": null,
+      "evidence": null
+    },
+    {
+      "name": "POST /simulation/users {count:2}",
+      "status": "PASS",
+      "http_status": 201,
+      "expected": 201,
+      "duration_ms": 178,
+      "url": "http://127.0.0.1:40462/api/v1/simulation/users",
+      "error": null,
+      "detail": null,
+      "evidence": null
+    },
+    {
+      "name": "GET /simulation/jobs/:id",
+      "status": "PASS",
+      "http_status": 200,
+      "expected": 200,
+      "duration_ms": 3,
+      "url": "http://127.0.0.1:40462/api/v1/simulation/jobs/sim-mxiei5i9-6bad66a8",
+      "error": null,
+      "detail": null,
+      "evidence": null
+    },
+    {
+      "name": "POST /simulation/products {count:2}",
+      "status": "PASS",
+      "http_status": 201,
+      "expected": 201,
+      "duration_ms": 25,
+      "url": "http://127.0.0.1:40462/api/v1/simulation/products",
+      "error": null,
+      "detail": null,
+      "evidence": null
+    },
+    {
+      "name": "POST /simulation/orders {count:2}",
+      "status": "PASS",
+      "http_status": 201,
+      "expected": [
+        201,
+        422
+      ],
+      "duration_ms": 27,
+      "url": "http://127.0.0.1:40462/api/v1/simulation/orders",
+      "error": null,
+      "detail": null,
+      "evidence": null
+    },
+    {
+      "name": "POST /simulation/addresses {count:2}",
+      "status": "PASS",
+      "http_status": 201,
+      "expected": 201,
+      "duration_ms": 25,
+      "url": "http://127.0.0.1:40462/api/v1/simulation/addresses",
+      "error": null,
+      "detail": null,
+      "evidence": null
+    },
+    {
+      "name": "POST /simulation/reviews {count:2}",
+      "status": "PASS",
+      "http_status": 201,
+      "expected": 201,
+      "duration_ms": 19,
+      "url": "http://127.0.0.1:40462/api/v1/simulation/reviews",
+      "error": null,
+      "detail": null,
+      "evidence": null
+    },
+    {
+      "name": "POST /simulation/shipment-tracking {count:2}",
+      "status": "PASS",
+      "http_status": 201,
+      "expected": 201,
+      "duration_ms": 16,
+      "url": "http://127.0.0.1:40462/api/v1/simulation/shipment-tracking",
+      "error": null,
+      "detail": null,
+      "evidence": null
+    },
+    {
+      "name": "POST /simulation/full (lote pequeno)",
+      "status": "PASS",
+      "http_status": 201,
+      "expected": 201,
+      "duration_ms": 187,
+      "url": "http://127.0.0.1:40462/api/v1/simulation/full",
+      "error": null,
+      "detail": null,
+      "evidence": null
+    },
+    {
+      "name": "GET /simulation/statistics",
+      "status": "PASS",
+      "http_status": 200,
+      "expected": 200,
+      "duration_ms": 198,
+      "url": "http://127.0.0.1:40462/api/v1/simulation/statistics",
+      "error": null,
+      "detail": null,
+      "evidence": null
+    },
+    {
+      "name": "POST /simulation/users fuera de rango (422)",
+      "status": "PASS",
+      "http_status": 422,
+      "expected": 422,
+      "duration_ms": 6,
+      "url": "http://127.0.0.1:40462/api/v1/simulation/users",
+      "error": null,
+      "detail": null,
+      "evidence": null
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+# ============================================================================
+# Caddy como contenedor: terminador HTTPS de la API hibrida en el VPS.
+#
+#   docker compose --env-file .env.vps -f docker-compose.vps.yml up -d
+#
+# Obtiene y renueva el certificado Let's Encrypt por HTTP-01 (requiere que los
+# puertos 80 y 443 del VPS sean accesibles desde Internet y que el nombre
+# resuelva a la IP del VPS).
+#
+# El nombre contractual api.proyectos-integradores-7b-itiid.tech aun no tiene
+# registro DNS; mientras se crea en Hostinger, el mismo servicio se publica en
+# el dominio raiz del equipo y en un nombre sslip.io que resuelve a la IP.
+# ============================================================================
+
+{
+	email admin@proyectos-integradores-7b-itiid.tech
+	# Evita el aviso de Caddy por usar un nombre sin DNS publico en pruebas.
+	admin off
+}
+
+(api_site) {
+	encode zstd gzip
+
+	# GraphQL mejorado de la Unidad 3 (contenedor "graphql").
+	handle /graphql* {
+		reverse_proxy graphql:4000
+	}
+
+	# API REST, Swagger UI y salud.
+	handle {
+		reverse_proxy api:4000
+	}
+
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "no-referrer"
+		-Server
+	}
+
+	log {
+		output stdout
+		format console
+	}
+}
+
+proyectos-integradores-7b-itiid.tech {
+	import api_site
+}
+
+5-183-9-45.sslip.io {
+	import api_site
+}
+
+www.proyectos-integradores-7b-itiid.tech {
+	redir https://proyectos-integradores-7b-itiid.tech{uri} permanent
+}

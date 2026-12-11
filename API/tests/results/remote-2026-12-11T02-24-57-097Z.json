@@ -1,0 +1,96 @@
+{
+  "generated_at": "2026-12-11T02:24:57.099Z",
+  "host": "5.183.9.45",
+  "ports": {
+    "postgres": 40456,
+    "pgadmin": 40458,
+    "mongodb": 40459,
+    "mongoExpress": 40460,
+    "graphql": 40461,
+    "api": 40462,
+    "graphqlEnhanced": 40463
+  },
+  "totals": {
+    "pass": 6,
+    "warn": 4,
+    "fail": 0
+  },
+  "checks": [
+    {
+      "check": "PostgreSQL",
+      "status": "PASS",
+      "detail": "TCP 40456 abierto",
+      "url": null
+    },
+    {
+      "check": "MongoDB",
+      "status": "PASS",
+      "detail": "TCP 40459 abierto",
+      "url": null
+    },
+    {
+      "check": "pgAdmin",
+      "status": "PASS",
+      "detail": "HTTP 401",
+      "url": null
+    },
+    {
+      "check": "Mongo Express",
+      "status": "PASS",
+      "detail": "HTTP 401",
+      "url": null
+    },
+    {
+      "check": "GraphQL heredado",
+      "status": "PASS",
+      "detail": "HTTP 200; esquema: Unidad 2 clasico (user_id manual)",
+      "url": "http://5.183.9.45:40461/graphql"
+    },
+    {
+      "check": "GraphQL addReview",
+      "status": "WARN",
+      "detail": "devuelve Review; offset=false",
+      "url": null
+    },
+    {
+      "check": "GraphQL lectura",
+      "status": "PASS",
+      "detail": "lectura publica OK (1 documento(s))",
+      "url": null
+    },
+    {
+      "check": "GraphQL mejorado 40463",
+      "status": "WARN",
+      "detail": "timeout tras 5000 ms (servicio opcional no desplegado)",
+      "url": "http://5.183.9.45:40463/graphql"
+    },
+    {
+      "check": "API REST",
+      "status": "WARN",
+      "detail": "timeout tras 5000 ms (aun no desplegada)",
+      "url": "http://5.183.9.45:40462/health"
+    },
+    {
+      "check": "DNS api.proyectos-integradores-7b-itiid.tech",
+      "status": "WARN",
+      "detail": "ECONNREFUSED (sin registro A/IPv4)",
+      "url": null
+    }
+  ],
+  "graphql": {
+    "legacy": {
+      "typename": "Query",
+      "schema": "Unidad 2 clasico (user_id manual)",
+      "hasOffset": false,
+      "mutationReturn": "Review"
+    },
+    "enhanced": {
+      "typename": null,
+      "schema": "desconocido"
+    }
+  },
+  "api": {
+    "url": "http://5.183.9.45:40462",
+    "status": 0
+  }
+}

@@ -1,0 +1,106 @@
+# Pruebas manuales de la API híbrida
+#
+# Abre este archivo con la extensión REST Client de VS Code (o el cliente HTTP
+# de JetBrains) y pulsa "Send Request" sobre cada bloque.
+#
+# 1. Ejecuta "Login superadmin" y "Login buyer": REST Client guarda el token de
+#    cada respuesta y lo reutiliza en las peticiones siguientes.
+# 2. Recorre los bloques en orden. Todo apunta al stack local:
+#    API http://127.0.0.1:40462 · Swagger /docs · GraphQL 40463/graphql
+#
+# Alternativa sin extensión: abre http://127.0.0.1:40462/docs en el navegador.
+
+@base = http://127.0.0.1:40462
+@prefix = /api/v1
+@password = Demo1234!
+@productId = 1
+
+### Salud general (sin token)
+GET {{base}}/health
+
+### Documentacion Swagger UI (abrir en el navegador)
+GET {{base}}/docs
+
+### OpenAPI JSON (64 rutas documentadas)
+GET {{base}}/openapi.json
+
+### Login superadmin (guarda el token en loginSuper)
+# @name loginSuper
+POST {{base}}{{prefix}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "superadmin@demo.mx",
+  "password": "{{password}}"
+}
+
+### Login buyer (guarda el token en loginBuyer)
+# @name loginBuyer
+POST {{base}}{{prefix}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "buyer@demo.mx",
+  "password": "{{password}}"
+}
+
+### Sesion actual (superadmin)
+GET {{base}}{{prefix}}/auth/me
+Authorization: Bearer {{loginSuper.response.body.$.data.token}}
+
+### Listar usuarios (solo staff)
+GET {{base}}{{prefix}}/users?page=1&limit=5
+Authorization: Bearer {{loginSuper.response.body.$.data.token}}
+
+### Roles disponibles (publico)
+GET {{base}}{{prefix}}/catalogs/roles
+
+### Productos (publico)
+GET {{base}}{{prefix}}/products?page=1&limit=5
+
+### Resenas de un producto (publico)
+GET {{base}}{{prefix}}/products/{{productId}}/reviews
+
+### Estadisticas SQL/NoSQL (solo superadmin)
+GET {{base}}{{prefix}}/simulation/statistics
+Authorization: Bearer {{loginSuper.response.body.$.data.token}}
+
+### Simulacion pequena de usuarios (solo superadmin)
+POST {{base}}{{prefix}}/simulation/users
+Authorization: Bearer {{loginSuper.response.body.$.data.token}}
+Content-Type: application/json
+
+{
+  "count": 2,
+  "role": "common",
+  "seed": 101,
+  "batch_size": 2
+}
+
+### Bitacora NoSQL de resenas (solo staff)
+GET {{base}}{{prefix}}/logs/nosql?collection=col_products_reviews&limit=5
+Authorization: Bearer {{loginSuper.response.body.$.data.token}}
+
+### GraphQL - salud
+GET http://127.0.0.1:40463/health
+
+### GraphQL - query publica de resenas
+POST http://127.0.0.1:40463/graphql
+Content-Type: application/json
+
+{
+  "query": "query Reviews($productId: Int!) { getReviewsByProduct(product_id: $productId, limit: 10, offset: 0) { _id product_id user_id rating comment status created_at } }",
+  "variables": { "productId": {{productId}} }
+}
+
+### GraphQL - addReview con JWT de buyer
+# La primera vez crea la resena; si repites, el indice unico
+# (producto, usuario) devuelve "Ya existe una resena...", que es correcto.
+POST http://127.0.0.1:40463/graphql
+Authorization: Bearer {{loginBuyer.response.body.$.data.token}}
+Content-Type: application/json
+
+{
+  "query": "mutation Add($productId: Int!, $rating: Int!, $comment: String) { addReview(product_id: $productId, rating: $rating, comment: $comment) { _id success message } }",
+  "variables": { "productId": {{productId}}, "rating": 5, "comment": "Resena de prueba manual" }
+}

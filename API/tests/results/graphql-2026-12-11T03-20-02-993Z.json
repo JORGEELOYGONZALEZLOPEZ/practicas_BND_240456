@@ -1,0 +1,404 @@
+{
+  "run_id": "gqlmxif40hy",
+  "generated_at": "2026-12-11T03:20:02.996Z",
+  "graphql_url": "http://127.0.0.1:40463/graphql",
+  "api_url": "http://127.0.0.1:40462",
+  "totals": {
+    "pass": 10,
+    "fail": 0,
+    "skip": 0
+  },
+  "checks": [
+    {
+      "name": "GET /health GraphQL",
+      "status": "PASS",
+      "detail": "status=ok mongo=up sql=up",
+      "evidence": null
+    },
+    {
+      "name": "Login REST buyer para JWT",
+      "status": "PASS",
+      "detail": "buyer@demo.mx / buyer",
+      "evidence": null
+    },
+    {
+      "name": "Login REST superadmin para auditoria",
+      "status": "PASS",
+      "detail": "superadmin@demo.mx / superadmin",
+      "evidence": null
+    },
+    {
+      "name": "Producto para la resena",
+      "status": "PASS",
+      "detail": "ID 16",
+      "evidence": null
+    },
+    {
+      "name": "GQL-01 getReviewsByProduct",
+      "status": "PASS",
+      "detail": "0 resenas",
+      "evidence": null
+    },
+    {
+      "name": "GQL-02 addReview sin JWT denegada",
+      "status": "PASS",
+      "detail": "La mutacion addReview requiere Authorization: Bearer <JWT>",
+      "evidence": null
+    },
+    {
+      "name": "GQL-02 addReview con JWT buyer",
+      "status": "PASS",
+      "detail": "true Resena creada",
+      "evidence": null
+    },
+    {
+      "name": "Lectura cruzada GraphQL (user_id del JWT)",
+      "status": "PASS",
+      "detail": "1 resena(s) del buyer en GraphQL",
+      "evidence": null
+    },
+    {
+      "name": "Lectura cruzada REST de resenas",
+      "status": "PASS",
+      "detail": "1 resenas por REST",
+      "evidence": null
+    },
+    {
+      "name": "Auditoria de resenas en col_logs",
+      "status": "PASS",
+      "detail": "5 evento(s) de resena en col_logs",
+      "evidence": null
+    }
+  ],
+  "evidence": {
+    "health": {
+      "status": 200,
+      "ok": true,
+      "body": {
+        "status": "ok",
+        "service": "graphql",
+        "mongodb": "up",
+        "postgresql": "up"
+      },
+      "text": "",
+      "duration_ms": 727
+    },
+    "query": {
+      "status": 200,
+      "ok": true,
+      "body": {
+        "data": {
+          "getReviewsByProduct": []
+        }
+      },
+      "text": "",
+      "duration_ms": 192
+    },
+    "mutation_denied": {
+      "status": 200,
+      "ok": true,
+      "body": {
+        "errors": [
+          {
+            "message": "La mutacion addReview requiere Authorization: Bearer <JWT>",
+            "code": "INTERNAL_SERVER_ERROR",
+            "path": [
+              "addReview"
+            ]
+          }
+        ],
+        "data": null
+      },
+      "text": "",
+      "duration_ms": 95
+    },
+    "mutation_allowed": {
+      "status": 200,
+      "ok": true,
+      "body": {
+        "data": {
+          "addReview": {
+            "_id": "6b1b6be291e2ffd0414a2b0f",
+            "success": true,
+            "message": "Resena creada"
+          }
+        }
+      },
+      "text": "",
+      "duration_ms": 575
+    },
+    "query_after": {
+      "status": 200,
+      "ok": true,
+      "body": {
+        "data": {
+          "getReviewsByProduct": [
+            {
+              "_id": "6b1b6be291e2ffd0414a2b0f",
+              "product_id": 16,
+              "user_id": 5,
+              "rating": 5,
+              "title": null,
+              "comment": "Resena GraphQL gqlmxif40hy",
+              "status": "active",
+              "created_at": "2026-12-11T03:20:02.319Z"
+            }
+          ]
+        }
+      },
+      "text": "",
+      "duration_ms": 99
+    },
+    "rest_reviews": {
+      "status": 200,
+      "ok": true,
+      "body": {
+        "data": [
+          {
+            "id": "6b1b6be291e2ffd0414a2b0f",
+            "product_id": 16,
+            "user_id": 5,
+            "rating": 5,
+            "title": null,
+            "comment": "Resena GraphQL gqlmxif40hy",
+            "verified_purchase": false,
+            "status": "active",
+            "created_at": "2026-12-11T03:20:02.319Z",
+            "updated_at": "2026-12-11T03:20:02.319Z"
+          }
+        ],
+        "meta": {
+          "page": 1,
+          "limit": 50,
+          "total": 1,
+          "pages": 1
+        }
+      },
+      "text": "",
+      "duration_ms": 216
+    },
+    "logs": {
+      "status": 200,
+      "ok": true,
+      "body": {
+        "data": [
+          {
+            "id": "6b1b6be291e2ffd0414a2b10",
+            "event_id": "evt-ae9ea308-7098-4315-a4b9-7daeec2b9f93",
+            "request_id": "gql-6c200ef6-6533-4139-ba18-ebb67b414a6f",
+            "job_id": null,
+            "actor_id": 5,
+            "actor_role": "buyer",
+            "occurred_at": "2026-12-11T03:20:02.410Z",
+            "ip": "::ffff:127.0.0.1",
+            "engine": "graphql",
+            "resource": "col_products_reviews",
+            "collection": "col_products_reviews",
+            "record_id": "6b1b6be291e2ffd0414a2b0f",
+            "operation": "Create",
+            "method": "POST",
+            "endpoint": "/graphql",
+            "outcome": "SUCCESS",
+            "http_status": 200,
+            "description": "Resena GraphQL del producto 16",
+            "source": "graphql",
+            "duration_ms": null,
+            "after": {
+              "product_id": 16,
+              "user_id": 5,
+              "rating": 5,
+              "title": null,
+              "comment": "Resena GraphQL gqlmxif40hy",
+              "verified_purchase": false,
+              "status": "active",
+              "created_at": "2026-12-11T03:20:02.319Z",
+              "updated_at": "2026-12-11T03:20:02.319Z",
+              "_id": "6b1b6be291e2ffd0414a2b0f"
+            },
+            "error": null
+          },
+          {
+            "id": "6b1b6be191e2ffd0414a2b0e",
+            "event_id": "evt-c3d14224-eb23-4438-852e-7cd8bd3518fd",
+            "request_id": "gql-3eeec5d7-30cb-4f93-ab1f-5607244e21b5",
+            "job_id": null,
+            "actor_id": null,
+            "actor_role": "not_registered",
+            "occurred_at": "2026-12-11T03:20:01.836Z",
+            "ip": "::ffff:127.0.0.1",
+            "engine": "graphql",
+            "resource": "col_products_reviews",
+            "collection": "col_products_reviews",
+            "record_id": null,
+            "operation": "Create",
+            "method": "POST",
+            "endpoint": "/graphql",
+            "outcome": "DENIED",
+            "http_status": 200,
+            "description": "Intento de mutacion addReview sin JWT valido",
+            "source": "graphql",
+            "duration_ms": null,
+            "after": null,
+            "error": null
+          },
+          {
+            "id": "6b1b6bd74dd65a806f6da69b",
+            "event_id": "evt-44e49a10-4865-4ea0-95a2-11c1f78529e2",
+            "request_id": "req-simmxif3may",
+            "job_id": "sim-mxif3tg7-a8e395eb",
+            "actor_id": 1,
+            "actor_role": "superadmin",
+            "occurred_at": "2026-12-11T03:19:51.132Z",
+            "ip": "::ffff:127.0.0.1",
+            "engine": "mongodb",
+            "resource": "col_products_reviews",
+            "collection": "col_products_reviews",
+            "record_id": "sim-mxif3tg7-a8e395eb",
+            "operation": "Create",
+            "method": "POST",
+            "endpoint": "/api/v1/simulation/reviews",
+            "outcome": "SUCCESS",
+            "http_status": null,
+            "description": "Simulacion: 10 resenas creadas",
+            "source": "simulation",
+            "duration_ms": null,
+            "before": null,
+            "after": {
+              "count": 10,
+              "product_ids": [
+                14,
+                2,
+                1,
+                5,
+                10,
+                11,
+                8
+              ]
+            },
+            "status": "SUCCESS"
+          },
+          {
+            "id": "6b1b6bc64dd65a806f6da66c",
+            "event_id": "evt-614036f6-011a-43ba-bafd-975accd18814",
+            "request_id": "req-tmxif2wfk",
+            "job_id": "sim-mxif3gjf-7bd23f5b",
+            "actor_id": 1,
+            "actor_role": "superadmin",
+            "occurred_at": "2026-12-11T03:19:34.421Z",
+            "ip": "::ffff:127.0.0.1",
+            "engine": "mongodb",
+            "resource": "col_products_reviews",
+            "collection": "col_products_reviews",
+            "record_id": "sim-mxif3gjf-7bd23f5b",
+            "operation": "Create",
+            "method": "POST",
+            "endpoint": "/api/v1/simulation/reviews",
+            "outcome": "SUCCESS",
+            "http_status": null,
+            "description": "Simulacion: 2 resenas creadas",
+            "source": "simulation",
+            "duration_ms": null,
+            "before": null,
+            "after": {
+              "count": 2,
+              "product_ids": [
+                3,
+                1
+              ]
+            },
+            "status": "SUCCESS"
+          },
+          {
+            "id": "6b1b6bbf4dd65a806f6da657",
+            "event_id": "evt-0a3a05b9-3348-43bb-a9e2-9807077324ee",
+            "request_id": "req-tmxif2wfk",
+            "job_id": null,
+            "actor_id": 5,
+            "actor_role": "buyer",
+            "occurred_at": "2026-12-11T03:19:27.895Z",
+            "ip": "::ffff:127.0.0.1",
+            "engine": "mongodb",
+            "resource": "col_products_reviews",
+            "collection": "col_products_reviews",
+            "record_id": "6b1b6bbe4dd65a806f6da64d",
+            "operation": "Delete",
+            "method": "DELETE",
+            "endpoint": "/api/v1/products/1/reviews/6b1b6bbe4dd65a806f6da64d",
+            "outcome": "SUCCESS",
+            "http_status": null,
+            "description": "Baja logica de resena 6b1b6bbe4dd65a806f6da64d del producto 1",
+            "source": "api",
+            "duration_ms": null,
+            "before": {
+              "_id": {
+                "buffer": {
+                  "0": 107,
+                  "1": 27,
+                  "2": 107,
+                  "3": 190,
+                  "4": 77,
+                  "5": 214,
+                  "6": 90,
+                  "7": 128,
+                  "8": 111,
+                  "9": 109,
+                  "10": 166,
+                  "11": 77
+                }
+              },
+              "product_id": 1,
+              "user_id": 5,
+              "rating": 4,
+              "title": "Resena tmxif2wfk",
+              "comment": "Resena actualizada por la prueba automatizada.",
+              "verified_purchase": false,
+              "status": "active",
+              "created_at": "2026-12-11T03:19:26.079Z",
+              "updated_at": "2026-12-11T03:19:26.945Z",
+              "updated_by": 5
+            },
+            "after": {
+              "_id": {
+                "buffer": {
+                  "0": 107,
+                  "1": 27,
+                  "2": 107,
+                  "3": 190,
+                  "4": 77,
+                  "5": 214,
+                  "6": 90,
+                  "7": 128,
+                  "8": 111,
+                  "9": 109,
+                  "10": 166,
+                  "11": 77
+                }
+              },
+              "product_id": 1,
+              "user_id": 5,
+              "rating": 4,
+              "title": "Resena tmxif2wfk",
+              "comment": "Resena actualizada por la prueba automatizada.",
+              "verified_purchase": false,
+              "status": "removed",
+              "created_at": "2026-12-11T03:19:26.079Z",
+              "updated_at": "2026-12-11T03:19:27.820Z",
+              "updated_by": 5,
+              "removed_at": "2026-12-11T03:19:27.820Z",
+              "removed_by": 5
+            },
+            "status": "SUCCESS"
+          }
+        ],
+        "meta": {
+          "page": 1,
+          "limit": 5,
+          "total": 7,
+          "pages": 2
+        }
+      },
+      "text": "",
+      "duration_ms": 181
+    }
+  }
+}

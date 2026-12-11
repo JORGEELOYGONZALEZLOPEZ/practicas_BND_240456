@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Modelo relacional E-Commerce · 26 tablas</title>
+<style>
+  html, body { margin: 0; background: #fff; }
+  @page { size: A3 landscape; margin: 8mm; }
+  svg { display: block; width: 100%; height: auto; }
+</style></head><body><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2016 2800" font-family="Segoe UI, Arial, sans-serif">
+<rect width="2016" height="2800" fill="#ffffff"/>
+<text x="48" y="46" font-size="28" font-weight="700" fill="#15202b">Modelo relacional E-Commerce · 26 tablas</text>
+<text x="48" y="76" font-size="15" fill="#5b6b7c">Esquema ecommerce en PostgreSQL · Unidad 3</text>
+<path d="M 328 834 C 468 834, -92 240, 48 240" fill="none" stroke="#9fb0c2" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M 984 252 C 1452 252, -420 240, 48 240" fill="none" stroke="#9fb0c2" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M 984 798 C 1124 798, 564 252, 704 252" fill="none" stroke="#9fb0c2" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M 984 798 C 1288 798, 72 240, 376 240" fill="none" stroke="#9fb0c2" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M 984 798 C 1288 798, 72 1506, 376 1506" fill="none" stroke="#9fb0c2" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M 984 1116 C 1452 1116, -420 240, 48 240" fill="none" stroke="#9fb0c2" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M 984 1482 C 1124 1482, 564 1116, 704 1116" fill="none" stroke="#9fb0c2" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M 984 1482 C 1288 1482, 72 240, 376 240" fill="none" stroke="#9fb0c2" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M 984 1482 C 1288 1482, 72 1506, 376 1506" fill="none" stroke="#9fb0c2" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M 656 1506 C 960 1506, -256 240, 48 240" fill="none" stroke="#9fb0c2" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M 656 1506 C 796 1506, 236 240, 376 240" fill="none" stroke="#9fb0c2" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M 656 1848 C 960 1848, -256 240, 48 240" fill="none" stroke="#9fb0c2" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M 656 1848 C 796 1848, 236 240, 376 240" fill="none" stroke="#9fb0c2" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M 656 1116 C 796 1116, 236 240, 376 240" fill="none" stroke="#9fb0c2" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M 656 1116 C 796 1116, 236 774, 376 774" fill="none" stroke="#9fb0c2" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M 1312 1920 C 1616 1920, 400 252, 704 252" fill="none" stroke="#9fb0c2" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M 1312 1920 C 1944 1920, -584 240, 48 240" fill="none" stroke="#9fb0c2" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M 1312 1920 C 1452 1920, 892 1128, 1032 1128" fill="none" stroke="#9fb0c2" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M 1312 264 C 1616 264, 400 252, 704 252" fill="none" stroke="#9fb0c2" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M 1312 774 C 1452 774, 892 264, 1032 264" fill="none" stroke="#9fb0c2" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M 1312 2334 C 1452 2334, 892 264, 1032 264" fill="none" stroke="#9fb0c2" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M 1312 2334 C 1352 2334, 1320 1188, 1360 1188" fill="none" stroke="#9fb0c2" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M 1312 2334 C 1352 2334, 1320 300, 1360 300" fill="none" stroke="#9fb0c2" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M 1312 1554 C 1944 1554, -584 240, 48 240" fill="none" stroke="#9fb0c2" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M 1312 1554 C 1452 1554, 892 1128, 1032 1128" fill="none" stroke="#9fb0c2" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M 984 1920 C 1124 1920, 564 252, 704 252" fill="none" stroke="#9fb0c2" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M 984 1920 C 1452 1920, -420 1200, 48 1200" fill="none" stroke="#9fb0c2" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M 1640 300 C 2108 300, 236 252, 704 252" fill="none" stroke="#9fb0c2" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M 1640 300 C 2108 300, 236 798, 704 798" fill="none" stroke="#9fb0c2" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M 1640 300 C 2436 300, -748 240, 48 240" fill="none" stroke="#9fb0c2" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M 1640 810 C 1780 810, 1220 300, 1360 300" fill="none" stroke="#9fb0c2" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M 1640 810 C 2108 810, 236 798, 704 798" fill="none" stroke="#9fb0c2" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M 1640 1188 C 2108 1188, 236 252, 704 252" fill="none" stroke="#9fb0c2" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M 1640 1188 C 2436 1188, -748 240, 48 240" fill="none" stroke="#9fb0c2" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M 1640 1530 C 1780 1530, 1220 1188, 1360 1188" fill="none" stroke="#9fb0c2" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M 1640 1530 C 2108 1530, 236 798, 704 798" fill="none" stroke="#9fb0c2" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M 328 1200 C 468 1200, -92 240, 48 240" fill="none" stroke="#9fb0c2" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M 328 1518 C 468 1518, -92 1200, 48 1200" fill="none" stroke="#9fb0c2" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M 328 1824 C 468 1824, -92 240, 48 240" fill="none" stroke="#9fb0c2" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M 328 1824 C 368 1824, 336 240, 376 240" fill="none" stroke="#9fb0c2" stroke-width="1.6" marker-end="url(#arrow)"/>
+<g>
+<rect x="48" y="110" width="280" height="260" rx="8" fill="#ffffff" stroke="#0b5cad" stroke-width="1.8"/>
+<path d="M 48 118 Q 48 110 56 110 H 320 Q 328 110 328 118 V 144 H 48 Z" fill="#0b5cad"/>
+<text x="60" y="132" font-size="14" font-weight="700" fill="#ffffff">db_users</text>
+<text x="316" y="132" text-anchor="end" font-size="10" fill="#eaf2fb">Cuentas</text>
+<text x="60" y="162" font-size="12" font-weight="600" fill="#15202b">ID</text>
+<text x="198" y="162" font-size="11" fill="#5b6b7c">integer</text>
+<text x="316" y="162" text-anchor="end" font-size="9.5" font-weight="700" fill="#0b5cad">PK</text>
+<text x="60" y="186" font-size="12" font-weight="600" fill="#15202b">email</text>
+<text x="198" y="186" font-size="11" fill="#5b6b7c">varchar(100)</text>
+<text x="316" y="186" text-anchor="end" font-size="9.5" font-weight="700" fill="#0b5cad">UK</text>
+<text x="60" y="210" font-size="12" font-weight="600" fill="#15202b">nick</text>
+<text x="198" y="210" font-size="11" fill="#5b6b7c">varchar(50)</text>
+<text x="316" y="210" text-anchor="end" font-size="9.5" font-weight="700" fill="#0b5cad">UK</text>
+<text x="60" y="234" font-size="12" font-weight="600" fill="#15202b">password</text>
+<text x="198" y="234" font-size="11" fill="#5b6b7c">varchar(255)</text>
+<text x="60" y="258" font-size="12" font-weight="600" fill="#15202b">role</text>
+<text x="198" y="258" font-size="11" fill="#5b6b7c">varchar(20)</text>
+<text x="60" y="282" font-size="12" font-weight="600" fill="#15202b">creation_date</text>
+<text x="198" y="282" font-size="11" fill="#5b6b7c">timestamp</text>
+<text x="60" y="306" font-size="12" font-weight="600" fill="#15202b">last_update</text>
+<text x="198" y="306" font-size="11" fill="#5b6b7c">timestamp</text>
+<text x="60" y="330" font-size="12" font-weight="600" fill="#15202b">last_login</text>
+<text x="198" y="330" font-size="11" fill="#5b6b7c">timestamp</text>
+<text x="60" y="354" font-size="12" font-weight="600" fill="#15202b">status</text>
+<text x="198" y="354" font-size="11" fill="#5b6b7c">boolean</text>
+</g>
+<g>
+<rect x="48" y="668" width="280" height="332" rx="8" fill="#ffffff" stroke="#0b5cad" stroke-width="1.8"/>
+<path d="M 48 676 Q 48 668 56 668 H 320 Q 328 668 328 676 V 702 H 48 Z" fill="#0b5cad"/>
+<text x="60" y="690" font-size="14" font-weight="700" fill="#ffffff">tb_people</text>
+<text x="316" y="690" text-anchor="end" font-size="10" fill="#eaf2fb">Cuentas</text>
+<text x="60" y="720" font-size="12" font-weight="600" fill="#15202b">person_ID</text>
+<text x="198" y="720" font-size="11" fill="#5b6b7c">bigint</text>
+<text x="316" y="720" text-anchor="end" font-size="9.5" font-weight="700" fill="#0b5cad">PK</text>
+<text x="60" y="744" font-size="12" font-weight="600" fill="#15202b">user_ID</text>
+<text x="198" y="744" font-size="11" fill="#5b6b7c">integer</text>
+<text x="316" y="744" text-anchor="end" font-size="9.5" font-weight="700" fill="#0b5cad">UK·FK</text>
+<text x="60" y="768" font-size="12" font-weight="600" fill="#15202b">courtesy_title</text>
+<text x="198" y="768" font-size="11" fill="#5b6b7c">varchar(50)</text>
+<text x="60" y="792" font-size="12" font-weight="600" fill="#15202b">given_names</text>
+<text x="198" y="792" font-size="11" fill="#5b6b7c">varchar(150)</text>
+<text x="60" y="816" font-size="12" font-weight="600" fill="#15202b">family_names</text>
+<text x="198" y="816" font-size="11" fill="#5b6b7c">varchar(150)</text>
+<text x="60" y="840" font-size="12" font-weight="600" fill="#15202b">birth_date</text>
+<text x="198" y="840" font-size="11" fill="#5b6b7c">date</text>
+<text x="60" y="864" font-size="12" font-weight="600" fill="#15202b">gender</text>
+<text x="198" y="864" font-size="11" fill="#5b6b7c">varchar(29)</text>
+<text x="60" y="888" font-size="12" font-weight="600" fill="#15202b">country_code</text>
+<text x="198" y="888" font-size="11" fill="#5b6b7c">char(2)</text>
+<text x="60" y="912" font-size="12" font-weight="600" fill="#15202b">phone</text>
+<text x="198" y="912" font-size="11" fill="#5b6b7c">varchar(25)</text>
+<text x="60" y="936" font-size="12" font-weight="600" fill="#15202b">status</text>
+<text x="198" y="936" font-size="11" fill="#5b6b7c">boolean</text>
+<text x="60" y="960" font-size="12" font-weight="600" fill="#15202b">creation_date</text>
+<text x="198" y="960" font-size="11" fill="#5b6b7c">timestamp</text>
+<text x="60" y="984" font-size="12" font-weight="600" fill="#15202b">last_update</text>
+<text x="198" y="984" font-size="11" fill="#5b6b7c">timestamp</text>
+</g>
+<g>
+<rect x="48" y="1034" width="280" height="332" rx="8" fill="#ffffff" stroke="#0b5cad" stroke-width="1.8"/>
+<path d="M 48 1042 Q 48 1034 56 1034 H 320 Q 328 1034 328 1042 V 1068 H 48 Z" fill="#0b5cad"/>
+<text x="60" y="1056" font-size="14" font-weight="700" fill="#ffffff">tb_user_addresses</text>
+<text x="316" y="1056" text-anchor="end" font-size="10" fill="#eaf2fb">Cuentas</text>
+<text x="60" y="1086" font-size="12" font-weight="600" fill="#15202b">ID</text>
+<text x="198" y="1086" font-size="11" fill="#5b6b7c">bigint</text>
+<text x="316" y="1086" text-anchor="end" font-size="9.5" font-weight="700" fill="#0b5cad">PK</text>
+<text x="60" y="1110" font-size="12" font-weight="600" fill="#15202b">user_ID</text>
+<text x="198" y="1110" font-size="11" fill="#5b6b7c">integer</text>
+<text x="316" y="1110" text-anchor="end" font-size="9.5" font-weight="700" fill="#0b5cad">FK</text>
+<text x="60" y="1134" font-size="12" font-weight="600" fill="#15202b">address_label</text>
+<text x="198" y="1134" font-size="11" fill="#5b6b7c">varchar(100)</text>
+<text x="60" y="1158" font-size="12" font-weight="600" fill="#15202b">recipient_name</text>
+<text x="198" y="1158" font-size="11" fill="#5b6b7c">varchar(150)</text>
+<text x="60" y="1182" font-size="12" font-weight="600" fill="#15202b">recipient_phone</text>
+<text x="198" y="1182" font-size="11" fill="#5b6b7c">varchar(25)</text>
+<text x="60" y="1206" font-size="12" font-weight="600" fill="#15202b">delivery_instructions</text>
+<text x="198" y="1206" font-size="11" fill="#5b6b7c">varchar(500)</text>
+<text x="60" y="1230" font-size="12" font-weight="600" fill="#15202b">latitude</text>
+<text x="198" y="1230" font-size="11" fill="#5b6b7c">numeric(10,7)</text>
+<text x="60" y="1254" font-size="12" font-weight="600" fill="#15202b">longitude</text>
+<text x="198" y="1254" font-size="11" fill="#5b6b7c">numeric(10,7)</text>
+<text x="60" y="1278" font-size="12" font-weight="600" fill="#15202b">is_default</text>
+<text x="198" y="1278" font-size="11" fill="#5b6b7c">boolean</text>
+<text x="60" y="1302" font-size="12" font-weight="600" fill="#15202b">status</text>
+<text x="198" y="1302" font-size="11" fill="#5b6b7c">boolean</text>
+<text x="60" y="1326" font-size="12" font-weight="600" fill="#15202b">creation_date</text>
+<text x="198" y="1326" font-size="11" fill="#5b6b7c">timestamp</text>
+<text x="60" y="1350" font-size="12" font-weight="600" fill="#15202b">last_update</text>
+<text x="198" y="1350" font-size="11" fill="#5b6b7c">timestamp</text>
+</g>
+<g>
+<rect x="48" y="1400" width="280" height="236" rx="8" fill="#ffffff" stroke="#0b5cad" stroke-width="1.8"/>
+<path d="M 48 1408 Q 48 1400 56 1400 H 320 Q 328 1400 328 1408 V 1434 H 48 Z" fill="#0b5cad"/>
+<text x="60" y="1422" font-size="14" font-weight="700" fill="#ffffff">tbd_address_components</text>
+<text x="316" y="1422" text-anchor="end" font-size="10" fill="#eaf2fb">Cuentas</text>
+<text x="60" y="1452" font-size="12" font-weight="600" fill="#15202b">ID</text>
+<text x="198" y="1452" font-size="11" fill="#5b6b7c">bigint</text>
+<text x="316" y="1452" text-anchor="end" font-size="9.5" font-weight="700" fill="#0b5cad">PK</text>
+<text x="60" y="1476" font-size="12" font-weight="600" fill="#15202b">address_ID</text>
+<text x="198" y="1476" font-size="11" fill="#5b6b7c">bigint</text>
+<text x="316" y="1476" text-anchor="end" font-size="9.5" font-weight="700" fill="#0b5cad">FK</text>
+<text x="60" y="1500" font-size="12" font-weight="600" fill="#15202b">value</text>
+<text x="198" y="1500" font-size="11" fill="#5b6b7c">varchar(255)</text>
+<text x="60" y="1524" font-size="12" font-weight="600" fill="#15202b">component_type</text>
+<text x="198" y="1524" font-size="11" fill="#5b6b7c">varchar(50)</text>
+<text x="60" y="1548" font-size="12" font-weight="600" fill="#15202b">status</text>
+<text x="198" y="1548" font-size="11" fill="#5b6b7c">boolean</text>
+<text x="60" y="1572" font-size="12" font-weight="600" fill="#15202b">address_sup_ID</text>
+<text x="198" y="1572" font-size="11" fill="#5b6b7c">bigint</text>
+<text x="316" y="1572" text-anchor="end" font-size="9.5" font-weight="700" fill="#0b5cad">FK</text>
+<text x="60" y="1596" font-size="12" font-weight="600" fill="#15202b">creation_date</text>
+<text x="198" y="1596" font-size="11" fill="#5b6b7c">timestamp</text>
+<text x="60" y="1620" font-size="12" font-weight="600" fill="#15202b">last_update</text>
+<text x="198" y="1620" font-size="11" fill="#5b6b7c">timestamp</text>
+</g>
+<g>
+<rect x="48" y="1742" width="280" height="164" rx="8" fill="#ffffff" stroke="#0b5cad" stroke-width="1.8"/>
+<path d="M 48 1750 Q 48 1742 56 1742 H 320 Q 328 1742 328 1750 V 1776 H 48 Z" fill="#0b5cad"/>
+<text x="60" y="1764" font-size="14" font-weight="700" fill="#ffffff">tbd_users_wishlist_products</text>
+<text x="316" y="1764" text-anchor="end" font-size="10" fill="#eaf2fb">Cuentas</text>
+<text x="60" y="1794" font-size="12" font-weight="600" fill="#15202b">user_ID</text>
+<text x="198" y="1794" font-size="11" fill="#5b6b7c">integer</text>
+<text x="316" y="1794" text-anchor="end" font-size="9.5" font-weight="700" fill="#0b5cad">PK·FK</text>
+<text x="60" y="1818" font-size="12" font-weight="600" fill="#15202b">product_ID</text>
+<text x="198" y="1818" font-size="11" fill="#5b6b7c">integer</text>
+<text x="316" y="1818" text-anchor="end" font-size="9.5" font-weight="700" fill="#0b5cad">PK·FK</text>
+<text x="60" y="1842" font-size="12" font-weight="600" fill="#15202b">status</text>
+<text x="198" y="1842" font-size="11" fill="#5b6b7c">boolean</text>
+<text x="60" y="1866" font-size="12" font-weight="600" fill="#15202b">creation_date</text>
+<text x="198" y="1866" font-size="11" fill="#5b6b7c">timestamp</text>
+<text x="60" y="1890" font-size="12" font-weight="600" fill="#15202b">last_update</text>
+<text x="198" y="1890" font-size="11" fill="#5b6b7c">timestamp</text>
+</g>
+<g>
+<rect x="376" y="110" width="280" height="260" rx="8" fill="#ffffff" stroke="#0a7d73" stroke-width="1.8"/>
+<path d="M 376 118 Q 376 110 384 110 H 648 Q 656 110 656 118 V 144 H 376 Z" fill="#0a7d73"/>
+<text x="388" y="132" font-size="14" font-weight="700" fill="#ffffff">tb_products</text>
+<text x="644" y="132" text-anchor="end" font-size="10" fill="#eaf2fb">Catálogo</text>
+<text x="388" y="162" font-size="12" font-weight="600" fill="#15202b">ID</text>
+<text x="526" y="162" font-size="11" fill="#5b6b7c">integer</text>
+<text x="644" y="162" text-anchor="end" font-size="9.5" font-weight="700" fill="#0a7d73">PK</text>
+<text x="388" y="186" font-size="12" font-weight="600" fill="#15202b">SKU</text>
+<text x="526" y="186" font-size="11" fill="#5b6b7c">varchar(50)</text>
+<text x="644" y="186" text-anchor="end" font-size="9.5" font-weight="700" fill="#0a7d73">UK</text>
+<text x="388" y="210" font-size="12" font-weight="600" fill="#15202b">name</text>
+<text x="526" y="210" font-size="11" fill="#5b6b7c">varchar(250)</text>
+<text x="388" y="234" font-size="12" font-weight="600" fill="#15202b">description</text>
+<text x="526" y="234" font-size="11" fill="#5b6b7c">text</text>
+<text x="388" y="258" font-size="12" font-weight="600" fill="#15202b">current_price</text>
+<text x="526" y="258" font-size="11" fill="#5b6b7c">numeric(10,2)</text>
+<text x="388" y="282" font-size="12" font-weight="600" fill="#15202b">current_stock</text>
+<text x="526" y="282" font-size="11" fill="#5b6b7c">integer</text>
+<text x="388" y="306" font-size="12" font-weight="600" fill="#15202b">status</text>
+<text x="526" y="306" font-size="11" fill="#5b6b7c">boolean</text>
+<text x="388" y="330" font-size="12" font-weight="600" fill="#15202b">creation_date</text>
+<text x="526" y="330" font-size="11" fill="#5b6b7c">timestamp</text>
+<text x="388" y="354" font-size="12" font-weight="600" fill="#15202b">last_update</text>
+<text x="526" y="354" font-size="11" fill="#5b6b7c">timestamp</text>
+</g>
+<g>
+<rect x="376" y="668" width="280" height="212" rx="8" fill="#ffffff" stroke="#0a7d73" stroke-width="1.8"/>
+<path d="M 376 676 Q 376 668 384 668 H 648 Q 656 668 656 676 V 702 H 376 Z" fill="#0a7d73"/>
+<text x="388" y="690" font-size="14" font-weight="700" fill="#ffffff">tbc_categories</text>
+<text x="644" y="690" text-anchor="end" font-size="10" fill="#eaf2fb">Catálogo</text>
+<text x="388" y="720" font-size="12" font-weight="600" fill="#15202b">ID</text>
+<text x="526" y="720" font-size="11" fill="#5b6b7c">integer</text>
+<text x="644" y="720" text-anchor="end" font-size="9.5" font-weight="700" fill="#0a7d73">PK</text>
+<text x="388" y="744" font-size="12" font-weight="600" fill="#15202b">name</text>
+<text x="526" y="744" font-size="11" fill="#5b6b7c">varchar(120)</text>
+<text x="644" y="744" text-anchor="end" font-size="9.5" font-weight="700" fill="#0a7d73">UK</text>
+<text x="388" y="768" font-size="12" font-weight="600" fill="#15202b">description</text>
+<text x="526" y="768" font-size="11" fill="#5b6b7c">text</text>
+<text x="388" y="792" font-size="12" font-weight="600" fill="#15202b">sup_id_category</text>
+<text x="526" y="792" font-size="11" fill="#5b6b7c">integer</text>
+<text x="644" y="792" text-anchor="end" font-size="9.5" font-weight="700" fill="#0a7d73">FK</text>
+<text x="388" y="816" font-size="12" font-weight="600" fill="#15202b">status</text>
+<text x="526" y="816" font-size="11" fill="#5b6b7c">boolean</text>
+<text x="388" y="840" font-size="12" font-weight="600" fill="#15202b">creation_date</text>
+<text x="526" y="840" font-size="11" fill="#5b6b7c">timestamp</text>
+<text x="388" y="864" font-size="12" font-weight="600" fill="#15202b">last_update</text>
+<text x="526" y="864" font-size="11" fill="#5b6b7c">timestamp</text>
+</g>
+<g>
+<rect x="376" y="1034" width="280" height="164" rx="8" fill="#ffffff" stroke="#0a7d73" stroke-width="1.8"/>
+<path d="M 376 1042 Q 376 1034 384 1034 H 648 Q 656 1034 656 1042 V 1068 H 376 Z" fill="#0a7d73"/>
+<text x="388" y="1056" font-size="14" font-weight="700" fill="#ffffff">tbd_products_categories</text>
+<text x="644" y="1056" text-anchor="end" font-size="10" fill="#eaf2fb">Catálogo</text>
+<text x="388" y="1086" font-size="12" font-weight="600" fill="#15202b">product_Id</text>
+<text x="526" y="1086" font-size="11" fill="#5b6b7c">integer</text>
+<text x="644" y="1086" text-anchor="end" font-size="9.5" font-weight="700" fill="#0a7d73">PK·FK</text>
+<text x="388" y="1110" font-size="12" font-weight="600" fill="#15202b">category_Id</text>
+<text x="526" y="1110" font-size="11" fill="#5b6b7c">integer</text>
+<text x="644" y="1110" text-anchor="end" font-size="9.5" font-weight="700" fill="#0a7d73">PK·FK</text>
+<text x="388" y="1134" font-size="12" font-weight="600" fill="#15202b">status</text>
+<text x="526" y="1134" font-size="11" fill="#5b6b7c">boolean</text>
+<text x="388" y="1158" font-size="12" font-weight="600" fill="#15202b">creation_date</text>
+<text x="526" y="1158" font-size="11" fill="#5b6b7c">timestamp</text>
+<text x="388" y="1182" font-size="12" font-weight="600" fill="#15202b">last_update</text>
+<text x="526" y="1182" font-size="11" fill="#5b6b7c">timestamp</text>
+</g>
+<g>
+<rect x="376" y="1400" width="280" height="212" rx="8" fill="#ffffff" stroke="#0a7d73" stroke-width="1.8"/>
+<path d="M 376 1408 Q 376 1400 384 1400 H 648 Q 656 1400 656 1408 V 1434 H 376 Z" fill="#0a7d73"/>
+<text x="388" y="1422" font-size="14" font-weight="700" fill="#ffffff">tbd_products_users</text>
+<text x="644" y="1422" text-anchor="end" font-size="10" fill="#eaf2fb">Catálogo</text>
+<text x="388" y="1452" font-size="12" font-weight="600" fill="#15202b">user_ID</text>
+<text x="526" y="1452" font-size="11" fill="#5b6b7c">integer</text>
+<text x="644" y="1452" text-anchor="end" font-size="9.5" font-weight="700" fill="#0a7d73">PK·FK</text>
+<text x="388" y="1476" font-size="12" font-weight="600" fill="#15202b">product_ID</text>
+<text x="526" y="1476" font-size="11" fill="#5b6b7c">integer</text>
+<text x="644" y="1476" text-anchor="end" font-size="9.5" font-weight="700" fill="#0a7d73">PK·FK</text>
+<text x="388" y="1500" font-size="12" font-weight="600" fill="#15202b">type_ownership</text>
+<text x="526" y="1500" font-size="11" fill="#5b6b7c">varchar(21)</text>
+<text x="388" y="1524" font-size="12" font-weight="600" fill="#15202b">status</text>
+<text x="526" y="1524" font-size="11" fill="#5b6b7c">boolean</text>
+<text x="388" y="1548" font-size="12" font-weight="600" fill="#15202b">avalaible_date</text>
+<text x="526" y="1548" font-size="11" fill="#5b6b7c">timestamp</text>
+<text x="388" y="1572" font-size="12" font-weight="600" fill="#15202b">creation_date</text>
+<text x="526" y="1572" font-size="11" fill="#5b6b7c">timestamp</text>
+<text x="388" y="1596" font-size="12" font-weight="600" fill="#15202b">last_update</text>
+<text x="526" y="1596" font-size="11" fill="#5b6b7c">timestamp</text>
+</g>
+<g>
+<rect x="376" y="1742" width="280" height="212" rx="8" fill="#ffffff" stroke="#0a7d73" stroke-width="1.8"/>
+<path d="M 376 1750 Q 376 1742 384 1742 H 648 Q 656 1742 656 1750 V 1776 H 376 Z" fill="#0a7d73"/>
+<text x="388" y="1764" font-size="14" font-weight="700" fill="#ffffff">tbd_products_users_providers</text>
+<text x="644" y="1764" text-anchor="end" font-size="10" fill="#eaf2fb">Catálogo</text>
+<text x="388" y="1794" font-size="12" font-weight="600" fill="#15202b">user_ID</text>
+<text x="526" y="1794" font-size="11" fill="#5b6b7c">integer</text>
+<text x="644" y="1794" text-anchor="end" font-size="9.5" font-weight="700" fill="#0a7d73">PK·FK</text>
+<text x="388" y="1818" font-size="12" font-weight="600" fill="#15202b">product_ID</text>
+<text x="526" y="1818" font-size="11" fill="#5b6b7c">integer</text>
+<text x="644" y="1818" text-anchor="end" font-size="9.5" font-weight="700" fill="#0a7d73">PK·FK</text>
+<text x="388" y="1842" font-size="12" font-weight="600" fill="#15202b">type_ownership</text>
+<text x="526" y="1842" font-size="11" fill="#5b6b7c">varchar(21)</text>
+<text x="388" y="1866" font-size="12" font-weight="600" fill="#15202b">status</text>
+<text x="526" y="1866" font-size="11" fill="#5b6b7c">boolean</text>
+<text x="388" y="1890" font-size="12" font-weight="600" fill="#15202b">avalaible_date</text>
+<text x="526" y="1890" font-size="11" fill="#5b6b7c">timestamp</text>
+<text x="388" y="1914" font-size="12" font-weight="600" fill="#15202b">creation_date</text>
+<text x="526" y="1914" font-size="11" fill="#5b6b7c">timestamp</text>
+<text x="388" y="1938" font-size="12" font-weight="600" fill="#15202b">last_update</text>
+<text x="526" y="1938" font-size="11" fill="#5b6b7c">timestamp</text>
+</g>
+<g>
+<rect x="704" y="110" width="280" height="284" rx="8" fill="#ffffff" stroke="#7a4c00" stroke-width="1.8"/>
+<path d="M 704 118 Q 704 110 712 110 H 976 Q 984 110 984 118 V 144 H 704 Z" fill="#7a4c00"/>
+<text x="716" y="132" font-size="14" font-weight="700" fill="#ffffff">tb_buyer_orders</text>
+<text x="972" y="132" text-anchor="end" font-size="10" fill="#eaf2fb">Pedidos y envíos</text>
+<text x="716" y="162" font-size="12" font-weight="600" fill="#15202b">ID</text>
+<text x="854" y="162" font-size="11" fill="#5b6b7c">integer</text>
+<text x="972" y="162" text-anchor="end" font-size="9.5" font-weight="700" fill="#7a4c00">PK</text>
+<text x="716" y="186" font-size="12" font-weight="600" fill="#15202b">seller_ID</text>
+<text x="854" y="186" font-size="11" fill="#5b6b7c">integer</text>
+<text x="972" y="186" text-anchor="end" font-size="9.5" font-weight="700" fill="#7a4c00">FK</text>
+<text x="716" y="210" font-size="12" font-weight="600" fill="#15202b">buyer_ID</text>
+<text x="854" y="210" font-size="11" fill="#5b6b7c">integer</text>
+<text x="972" y="210" text-anchor="end" font-size="9.5" font-weight="700" fill="#7a4c00">FK</text>
+<text x="716" y="234" font-size="12" font-weight="600" fill="#15202b">subtotal</text>
+<text x="854" y="234" font-size="11" fill="#5b6b7c">numeric(12,2)</text>
+<text x="716" y="258" font-size="12" font-weight="600" fill="#15202b">shipping_cost</text>
+<text x="854" y="258" font-size="11" fill="#5b6b7c">numeric(12,2)</text>
+<text x="716" y="282" font-size="12" font-weight="600" fill="#15202b">fulfillment_status</text>
+<text x="854" y="282" font-size="11" fill="#5b6b7c">varchar(20)</text>
+<text x="716" y="306" font-size="12" font-weight="600" fill="#15202b">idempotency_key</text>
+<text x="854" y="306" font-size="11" fill="#5b6b7c">varchar(100)</text>
+<text x="972" y="306" text-anchor="end" font-size="9.5" font-weight="700" fill="#7a4c00">UK</text>
+<text x="716" y="330" font-size="12" font-weight="600" fill="#15202b">status</text>
+<text x="854" y="330" font-size="11" fill="#5b6b7c">boolean</text>
+<text x="716" y="354" font-size="12" font-weight="600" fill="#15202b">creation_date</text>
+<text x="854" y="354" font-size="11" fill="#5b6b7c">timestamp</text>
+<text x="716" y="378" font-size="12" font-weight="600" fill="#15202b">last_update</text>
+<text x="854" y="378" font-size="11" fill="#5b6b7c">timestamp</text>
+</g>
+<g>
+<rect x="704" y="668" width="280" height="260" rx="8" fill="#ffffff" stroke="#7a4c00" stroke-width="1.8"/>
+<path d="M 704 676 Q 704 668 712 668 H 976 Q 984 668 984 676 V 702 H 704 Z" fill="#7a4c00"/>
+<text x="716" y="690" font-size="14" font-weight="700" fill="#ffffff">tbd_order_items</text>
+<text x="972" y="690" text-anchor="end" font-size="10" fill="#eaf2fb">Pedidos y envíos</text>
+<text x="716" y="720" font-size="12" font-weight="600" fill="#15202b">ID</text>
+<text x="854" y="720" font-size="11" fill="#5b6b7c">integer</text>
+<text x="972" y="720" text-anchor="end" font-size="9.5" font-weight="700" fill="#7a4c00">PK</text>
+<text x="716" y="744" font-size="12" font-weight="600" fill="#15202b">seller_order_ID</text>
+<text x="854" y="744" font-size="11" fill="#5b6b7c">integer</text>
+<text x="972" y="744" text-anchor="end" font-size="9.5" font-weight="700" fill="#7a4c00">FK</text>
+<text x="716" y="768" font-size="12" font-weight="600" fill="#15202b">product_ID</text>
+<text x="854" y="768" font-size="11" fill="#5b6b7c">integer</text>
+<text x="972" y="768" text-anchor="end" font-size="9.5" font-weight="700" fill="#7a4c00">FK</text>
+<text x="716" y="792" font-size="12" font-weight="600" fill="#15202b">provider_ID</text>
+<text x="854" y="792" font-size="11" fill="#5b6b7c">integer</text>
+<text x="972" y="792" text-anchor="end" font-size="9.5" font-weight="700" fill="#7a4c00">FK</text>
+<text x="716" y="816" font-size="12" font-weight="600" fill="#15202b">product_name</text>
+<text x="854" y="816" font-size="11" fill="#5b6b7c">varchar(255)</text>
+<text x="716" y="840" font-size="12" font-weight="600" fill="#15202b">quantity</text>
+<text x="854" y="840" font-size="11" fill="#5b6b7c">integer</text>
+<text x="716" y="864" font-size="12" font-weight="600" fill="#15202b">unit_price</text>
+<text x="854" y="864" font-size="11" fill="#5b6b7c">numeric(12,2)</text>
+<text x="716" y="888" font-size="12" font-weight="600" fill="#15202b">subtotal</text>
+<text x="854" y="888" font-size="11" fill="#5b6b7c">numeric(12,2)</text>
+<text x="716" y="912" font-size="12" font-weight="600" fill="#15202b">creation_date</text>
+<text x="854" y="912" font-size="11" fill="#5b6b7c">timestamp</text>
+</g>
+<g>
+<rect x="704" y="1034" width="280" height="164" rx="8" fill="#ffffff" stroke="#7a4c00" stroke-width="1.8"/>
+<path d="M 704 1042 Q 704 1034 712 1034 H 976 Q 984 1034 984 1042 V 1068 H 704 Z" fill="#7a4c00"/>
+<text x="716" y="1056" font-size="14" font-weight="700" fill="#ffffff">tb_carts</text>
+<text x="972" y="1056" text-anchor="end" font-size="10" fill="#eaf2fb">Pedidos y envíos</text>
+<text x="716" y="1086" font-size="12" font-weight="600" fill="#15202b">ID</text>
+<text x="854" y="1086" font-size="11" fill="#5b6b7c">integer</text>
+<text x="972" y="1086" text-anchor="end" font-size="9.5" font-weight="700" fill="#7a4c00">PK</text>
+<text x="716" y="1110" font-size="12" font-weight="600" fill="#15202b">user_ID</text>
+<text x="854" y="1110" font-size="11" fill="#5b6b7c">integer</text>
+<text x="972" y="1110" text-anchor="end" font-size="9.5" font-weight="700" fill="#7a4c00">UK·FK</text>
+<text x="716" y="1134" font-size="12" font-weight="600" fill="#15202b">status</text>
+<text x="854" y="1134" font-size="11" fill="#5b6b7c">boolean</text>
+<text x="716" y="1158" font-size="12" font-weight="600" fill="#15202b">creation_date</text>
+<text x="854" y="1158" font-size="11" fill="#5b6b7c">timestamp</text>
+<text x="716" y="1182" font-size="12" font-weight="600" fill="#15202b">last_update</text>
+<text x="854" y="1182" font-size="11" fill="#5b6b7c">timestamp</text>
+</g>
+<g>
+<rect x="704" y="1400" width="280" height="164" rx="8" fill="#ffffff" stroke="#7a4c00" stroke-width="1.8"/>
+<path d="M 704 1408 Q 704 1400 712 1400 H 976 Q 984 1400 984 1408 V 1434 H 704 Z" fill="#7a4c00"/>
+<text x="716" y="1422" font-size="14" font-weight="700" fill="#ffffff">tbd_carts_items</text>
+<text x="972" y="1422" text-anchor="end" font-size="10" fill="#eaf2fb">Pedidos y envíos</text>
+<text x="716" y="1452" font-size="12" font-weight="600" fill="#15202b">cart_ID</text>
+<text x="854" y="1452" font-size="11" fill="#5b6b7c">integer</text>
+<text x="972" y="1452" text-anchor="end" font-size="9.5" font-weight="700" fill="#7a4c00">PK·FK</text>
+<text x="716" y="1476" font-size="12" font-weight="600" fill="#15202b">provider_ID</text>
+<text x="854" y="1476" font-size="11" fill="#5b6b7c">integer</text>
+<text x="972" y="1476" text-anchor="end" font-size="9.5" font-weight="700" fill="#7a4c00">PK·FK</text>
+<text x="716" y="1500" font-size="12" font-weight="600" fill="#15202b">product_ID</text>
+<text x="854" y="1500" font-size="11" fill="#5b6b7c">integer</text>
+<text x="972" y="1500" text-anchor="end" font-size="9.5" font-weight="700" fill="#7a4c00">PK·FK</text>
+<text x="716" y="1524" font-size="12" font-weight="600" fill="#15202b">quantity</text>
+<text x="854" y="1524" font-size="11" fill="#5b6b7c">integer</text>
+<text x="716" y="1548" font-size="12" font-weight="600" fill="#15202b">creation_date</text>
+<text x="854" y="1548" font-size="11" fill="#5b6b7c">timestamp</text>
+</g>
+<g>
+<rect x="704" y="1742" width="280" height="356" rx="8" fill="#ffffff" stroke="#7a4c00" stroke-width="1.8"/>
+<path d="M 704 1750 Q 704 1742 712 1742 H 976 Q 984 1742 984 1750 V 1776 H 704 Z" fill="#7a4c00"/>
+<text x="716" y="1764" font-size="14" font-weight="700" fill="#ffffff">tb_shipments</text>
+<text x="972" y="1764" text-anchor="end" font-size="10" fill="#eaf2fb">Pedidos y envíos</text>
+<text x="716" y="1794" font-size="12" font-weight="600" fill="#15202b">ID</text>
+<text x="854" y="1794" font-size="11" fill="#5b6b7c">integer</text>
+<text x="972" y="1794" text-anchor="end" font-size="9.5" font-weight="700" fill="#7a4c00">PK</text>
+<text x="716" y="1818" font-size="12" font-weight="600" fill="#15202b">buyer_order_ID</text>
+<text x="854" y="1818" font-size="11" fill="#5b6b7c">integer</text>
+<text x="972" y="1818" text-anchor="end" font-size="9.5" font-weight="700" fill="#7a4c00">FK</text>
+<text x="716" y="1842" font-size="12" font-weight="600" fill="#15202b">address_ID</text>
+<text x="854" y="1842" font-size="11" fill="#5b6b7c">bigint</text>
+<text x="972" y="1842" text-anchor="end" font-size="9.5" font-weight="700" fill="#7a4c00">FK</text>
+<text x="716" y="1866" font-size="12" font-weight="600" fill="#15202b">carrier</text>
+<text x="854" y="1866" font-size="11" fill="#5b6b7c">varchar(100)</text>
+<text x="716" y="1890" font-size="12" font-weight="600" fill="#15202b">tracking_number</text>
+<text x="854" y="1890" font-size="11" fill="#5b6b7c">varchar(150)</text>
+<text x="716" y="1914" font-size="12" font-weight="600" fill="#15202b">shipping_cost</text>
+<text x="854" y="1914" font-size="11" fill="#5b6b7c">numeric(12,2)</text>
+<text x="716" y="1938" font-size="12" font-weight="600" fill="#15202b">shipment_status</text>
+<text x="854" y="1938" font-size="11" fill="#5b6b7c">varchar(20)</text>
+<text x="716" y="1962" font-size="12" font-weight="600" fill="#15202b">shipped_date</text>
+<text x="854" y="1962" font-size="11" fill="#5b6b7c">timestamp</text>
+<text x="716" y="1986" font-size="12" font-weight="600" fill="#15202b">estimated_delivery_date</text>
+<text x="854" y="1986" font-size="11" fill="#5b6b7c">timestamp</text>
+<text x="716" y="2010" font-size="12" font-weight="600" fill="#15202b">delivered_date</text>
+<text x="854" y="2010" font-size="11" fill="#5b6b7c">timestamp</text>
+<text x="716" y="2034" font-size="12" font-weight="600" fill="#15202b">status</text>
+<text x="854" y="2034" font-size="11" fill="#5b6b7c">boolean</text>
+<text x="716" y="2058" font-size="12" font-weight="600" fill="#15202b">creation_date</text>
+<text x="854" y="2058" font-size="11" fill="#5b6b7c">timestamp</text>
+<text x="716" y="2082" font-size="12" font-weight="600" fill="#15202b">last_update</text>
+<text x="854" y="2082" font-size="11" fill="#5b6b7c">timestamp</text>
+</g>
+<g>
+<rect x="1032" y="110" width="280" height="308" rx="8" fill="#ffffff" stroke="#6b3fa0" stroke-width="1.8"/>
+<path d="M 1032 118 Q 1032 110 1040 110 H 1304 Q 1312 110 1312 118 V 144 H 1032 Z" fill="#6b3fa0"/>
+<text x="1044" y="132" font-size="14" font-weight="700" fill="#ffffff">tb_payments</text>
+<text x="1300" y="132" text-anchor="end" font-size="10" fill="#eaf2fb">Pagos</text>
+<text x="1044" y="162" font-size="12" font-weight="600" fill="#15202b">ID</text>
+<text x="1182" y="162" font-size="11" fill="#5b6b7c">integer</text>
+<text x="1300" y="162" text-anchor="end" font-size="9.5" font-weight="700" fill="#6b3fa0">PK</text>
+<text x="1044" y="186" font-size="12" font-weight="600" fill="#15202b">order_ID</text>
+<text x="1182" y="186" font-size="11" fill="#5b6b7c">integer</text>
+<text x="1300" y="186" text-anchor="end" font-size="9.5" font-weight="700" fill="#6b3fa0">FK</text>
+<text x="1044" y="210" font-size="12" font-weight="600" fill="#15202b">amount</text>
+<text x="1182" y="210" font-size="11" fill="#5b6b7c">numeric(12,2)</text>
+<text x="1044" y="234" font-size="12" font-weight="600" fill="#15202b">currency</text>
+<text x="1182" y="234" font-size="11" fill="#5b6b7c">char(3)</text>
+<text x="1044" y="258" font-size="12" font-weight="600" fill="#15202b">payment_method</text>
+<text x="1182" y="258" font-size="11" fill="#5b6b7c">varchar(20)</text>
+<text x="1044" y="282" font-size="12" font-weight="600" fill="#15202b">provider</text>
+<text x="1182" y="282" font-size="11" fill="#5b6b7c">varchar(50)</text>
+<text x="1044" y="306" font-size="12" font-weight="600" fill="#15202b">provider_reference</text>
+<text x="1182" y="306" font-size="11" fill="#5b6b7c">varchar(150)</text>
+<text x="1044" y="330" font-size="12" font-weight="600" fill="#15202b">payment_status</text>
+<text x="1182" y="330" font-size="11" fill="#5b6b7c">varchar(27)</text>
+<text x="1044" y="354" font-size="12" font-weight="600" fill="#15202b">creation_date</text>
+<text x="1182" y="354" font-size="11" fill="#5b6b7c">timestamp</text>
+<text x="1044" y="378" font-size="12" font-weight="600" fill="#15202b">paid_date</text>
+<text x="1182" y="378" font-size="11" fill="#5b6b7c">timestamp</text>
+<text x="1044" y="402" font-size="12" font-weight="600" fill="#15202b">last_update</text>
+<text x="1182" y="402" font-size="11" fill="#5b6b7c">timestamp</text>
+</g>
+<g>
+<rect x="1032" y="668" width="280" height="212" rx="8" fill="#ffffff" stroke="#6b3fa0" stroke-width="1.8"/>
+<path d="M 1032 676 Q 1032 668 1040 668 H 1304 Q 1312 668 1312 676 V 702 H 1032 Z" fill="#6b3fa0"/>
+<text x="1044" y="690" font-size="14" font-weight="700" fill="#ffffff">tb_payment_transactions</text>
+<text x="1300" y="690" text-anchor="end" font-size="10" fill="#eaf2fb">Pagos</text>
+<text x="1044" y="720" font-size="12" font-weight="600" fill="#15202b">ID</text>
+<text x="1182" y="720" font-size="11" fill="#5b6b7c">integer</text>
+<text x="1300" y="720" text-anchor="end" font-size="9.5" font-weight="700" fill="#6b3fa0">PK</text>
+<text x="1044" y="744" font-size="12" font-weight="600" fill="#15202b">payment_ID</text>
+<text x="1182" y="744" font-size="11" fill="#5b6b7c">integer</text>
+<text x="1300" y="744" text-anchor="end" font-size="9.5" font-weight="700" fill="#6b3fa0">FK</text>
+<text x="1044" y="768" font-size="12" font-weight="600" fill="#15202b">event_type</text>
+<text x="1182" y="768" font-size="11" fill="#5b6b7c">varchar(27)</text>
+<text x="1044" y="792" font-size="12" font-weight="600" fill="#15202b">amount</text>
+<text x="1182" y="792" font-size="11" fill="#5b6b7c">numeric(12,2)</text>
+<text x="1044" y="816" font-size="12" font-weight="600" fill="#15202b">event_reference</text>
+<text x="1182" y="816" font-size="11" fill="#5b6b7c">varchar(150)</text>
+<text x="1044" y="840" font-size="12" font-weight="600" fill="#15202b">remarks</text>
+<text x="1182" y="840" font-size="11" fill="#5b6b7c">text</text>
+<text x="1044" y="864" font-size="12" font-weight="600" fill="#15202b">creation_date</text>
+<text x="1182" y="864" font-size="11" fill="#5b6b7c">timestamp</text>
+</g>
+<g>
+<rect x="1032" y="1034" width="280" height="188" rx="8" fill="#ffffff" stroke="#6b3fa0" stroke-width="1.8"/>
+<path d="M 1032 1042 Q 1032 1034 1040 1034 H 1304 Q 1312 1034 1312 1042 V 1068 H 1032 Z" fill="#6b3fa0"/>
+<text x="1044" y="1056" font-size="14" font-weight="700" fill="#ffffff">tbc_payment_methods_types</text>
+<text x="1300" y="1056" text-anchor="end" font-size="10" fill="#eaf2fb">Pagos</text>
+<text x="1044" y="1086" font-size="12" font-weight="600" fill="#15202b">ID</text>
+<text x="1182" y="1086" font-size="11" fill="#5b6b7c">integer</text>
+<text x="1300" y="1086" text-anchor="end" font-size="9.5" font-weight="700" fill="#6b3fa0">PK</text>
+<text x="1044" y="1110" font-size="12" font-weight="600" fill="#15202b">code</text>
+<text x="1182" y="1110" font-size="11" fill="#5b6b7c">varchar(30)</text>
+<text x="1300" y="1110" text-anchor="end" font-size="9.5" font-weight="700" fill="#6b3fa0">UK</text>
+<text x="1044" y="1134" font-size="12" font-weight="600" fill="#15202b">description</text>
+<text x="1182" y="1134" font-size="11" fill="#5b6b7c">text</text>
+<text x="1044" y="1158" font-size="12" font-weight="600" fill="#15202b">status</text>
+<text x="1182" y="1158" font-size="11" fill="#5b6b7c">boolean</text>
+<text x="1044" y="1182" font-size="12" font-weight="600" fill="#15202b">creation_date</text>
+<text x="1182" y="1182" font-size="11" fill="#5b6b7c">timestamp</text>
+<text x="1044" y="1206" font-size="12" font-weight="600" fill="#15202b">last_update</text>
+<text x="1182" y="1206" font-size="11" fill="#5b6b7c">timestamp</text>
+</g>
+<g>
+<rect x="1032" y="1400" width="280" height="308" rx="8" fill="#ffffff" stroke="#6b3fa0" stroke-width="1.8"/>
+<path d="M 1032 1408 Q 1032 1400 1040 1400 H 1304 Q 1312 1400 1312 1408 V 1434 H 1032 Z" fill="#6b3fa0"/>
+<text x="1044" y="1422" font-size="14" font-weight="700" fill="#ffffff">tbd_user_payment_methods</text>
+<text x="1300" y="1422" text-anchor="end" font-size="10" fill="#eaf2fb">Pagos</text>
+<text x="1044" y="1452" font-size="12" font-weight="600" fill="#15202b">ID</text>
+<text x="1182" y="1452" font-size="11" fill="#5b6b7c">bigint</text>
+<text x="1300" y="1452" text-anchor="end" font-size="9.5" font-weight="700" fill="#6b3fa0">PK</text>
+<text x="1044" y="1476" font-size="12" font-weight="600" fill="#15202b">user_ID</text>
+<text x="1182" y="1476" font-size="11" fill="#5b6b7c">integer</text>
+<text x="1300" y="1476" text-anchor="end" font-size="9.5" font-weight="700" fill="#6b3fa0">FK</text>
+<text x="1044" y="1500" font-size="12" font-weight="600" fill="#15202b">payment_method_type_ID</text>
+<text x="1182" y="1500" font-size="11" fill="#5b6b7c">integer</text>
+<text x="1300" y="1500" text-anchor="end" font-size="9.5" font-weight="700" fill="#6b3fa0">FK</text>
+<text x="1044" y="1524" font-size="12" font-weight="600" fill="#15202b">provider</text>
+<text x="1182" y="1524" font-size="11" fill="#5b6b7c">varchar(60)</text>
+<text x="1044" y="1548" font-size="12" font-weight="600" fill="#15202b">provider_method_ref</text>
+<text x="1182" y="1548" font-size="11" fill="#5b6b7c">varchar(255)</text>
+<text x="1044" y="1572" font-size="12" font-weight="600" fill="#15202b">label</text>
+<text x="1182" y="1572" font-size="11" fill="#5b6b7c">varchar(100)</text>
+<text x="1044" y="1596" font-size="12" font-weight="600" fill="#15202b">last_four</text>
+<text x="1182" y="1596" font-size="11" fill="#5b6b7c">char(4)</text>
+<text x="1044" y="1620" font-size="12" font-weight="600" fill="#15202b">is_default</text>
+<text x="1182" y="1620" font-size="11" fill="#5b6b7c">boolean</text>
+<text x="1044" y="1644" font-size="12" font-weight="600" fill="#15202b">status</text>
+<text x="1182" y="1644" font-size="11" fill="#5b6b7c">boolean</text>
+<text x="1044" y="1668" font-size="12" font-weight="600" fill="#15202b">creation_date</text>
+<text x="1182" y="1668" font-size="11" fill="#5b6b7c">timestamp</text>
+<text x="1044" y="1692" font-size="12" font-weight="600" fill="#15202b">last_update</text>
+<text x="1182" y="1692" font-size="11" fill="#5b6b7c">timestamp</text>
+</g>
+<g>
+<rect x="1032" y="1742" width="280" height="356" rx="8" fill="#ffffff" stroke="#6b3fa0" stroke-width="1.8"/>
+<path d="M 1032 1750 Q 1032 1742 1040 1742 H 1304 Q 1312 1742 1312 1750 V 1776 H 1032 Z" fill="#6b3fa0"/>
+<text x="1044" y="1764" font-size="14" font-weight="700" fill="#ffffff">tb_payment_methods</text>
+<text x="1300" y="1764" text-anchor="end" font-size="10" fill="#eaf2fb">Pagos</text>
+<text x="1044" y="1794" font-size="12" font-weight="600" fill="#15202b">ID</text>
+<text x="1182" y="1794" font-size="11" fill="#5b6b7c">integer</text>
+<text x="1300" y="1794" text-anchor="end" font-size="9.5" font-weight="700" fill="#6b3fa0">PK</text>
+<text x="1044" y="1818" font-size="12" font-weight="600" fill="#15202b">order_ID</text>
+<text x="1182" y="1818" font-size="11" fill="#5b6b7c">integer</text>
+<text x="1300" y="1818" text-anchor="end" font-size="9.5" font-weight="700" fill="#6b3fa0">FK</text>
+<text x="1044" y="1842" font-size="12" font-weight="600" fill="#15202b">user_ID</text>
+<text x="1182" y="1842" font-size="11" fill="#5b6b7c">integer</text>
+<text x="1300" y="1842" text-anchor="end" font-size="9.5" font-weight="700" fill="#6b3fa0">FK</text>
+<text x="1044" y="1866" font-size="12" font-weight="600" fill="#15202b">payment_method_type_ID</text>
+<text x="1182" y="1866" font-size="11" fill="#5b6b7c">integer</text>
+<text x="1300" y="1866" text-anchor="end" font-size="9.5" font-weight="700" fill="#6b3fa0">FK</text>
+<text x="1044" y="1890" font-size="12" font-weight="600" fill="#15202b">payment_reference</text>
+<text x="1182" y="1890" font-size="11" fill="#5b6b7c">varchar(150)</text>
+<text x="1044" y="1914" font-size="12" font-weight="600" fill="#15202b">amount</text>
+<text x="1182" y="1914" font-size="11" fill="#5b6b7c">numeric(12,2)</text>
+<text x="1044" y="1938" font-size="12" font-weight="600" fill="#15202b">currency</text>
+<text x="1182" y="1938" font-size="11" fill="#5b6b7c">char(3)</text>
+<text x="1044" y="1962" font-size="12" font-weight="600" fill="#15202b">payment_status</text>
+<text x="1182" y="1962" font-size="11" fill="#5b6b7c">varchar(20)</text>
+<text x="1044" y="1986" font-size="12" font-weight="600" fill="#15202b">payment_date</text>
+<text x="1182" y="1986" font-size="11" fill="#5b6b7c">timestamp</text>
+<text x="1044" y="2010" font-size="12" font-weight="600" fill="#15202b">notes</text>
+<text x="1182" y="2010" font-size="11" fill="#5b6b7c">text</text>
+<text x="1044" y="2034" font-size="12" font-weight="600" fill="#15202b">status</text>
+<text x="1182" y="2034" font-size="11" fill="#5b6b7c">boolean</text>
+<text x="1044" y="2058" font-size="12" font-weight="600" fill="#15202b">creation_date</text>
+<text x="1182" y="2058" font-size="11" fill="#5b6b7c">timestamp</text>
+<text x="1044" y="2082" font-size="12" font-weight="600" fill="#15202b">last_update</text>
+<text x="1182" y="2082" font-size="11" fill="#5b6b7c">timestamp</text>
+</g>
+<g>
+<rect x="1032" y="2132" width="280" height="404" rx="8" fill="#ffffff" stroke="#6b3fa0" stroke-width="1.8"/>
+<path d="M 1032 2140 Q 1032 2132 1040 2132 H 1304 Q 1312 2132 1312 2140 V 2166 H 1032 Z" fill="#6b3fa0"/>
+<text x="1044" y="2154" font-size="14" font-weight="700" fill="#ffffff">tb_refunds</text>
+<text x="1300" y="2154" text-anchor="end" font-size="10" fill="#eaf2fb">Pagos</text>
+<text x="1044" y="2184" font-size="12" font-weight="600" fill="#15202b">ID</text>
+<text x="1182" y="2184" font-size="11" fill="#5b6b7c">integer</text>
+<text x="1300" y="2184" text-anchor="end" font-size="9.5" font-weight="700" fill="#6b3fa0">PK</text>
+<text x="1044" y="2208" font-size="12" font-weight="600" fill="#15202b">payment_ID</text>
+<text x="1182" y="2208" font-size="11" fill="#5b6b7c">integer</text>
+<text x="1300" y="2208" text-anchor="end" font-size="9.5" font-weight="700" fill="#6b3fa0">FK</text>
+<text x="1044" y="2232" font-size="12" font-weight="600" fill="#15202b">cancellation_ID</text>
+<text x="1182" y="2232" font-size="11" fill="#5b6b7c">integer</text>
+<text x="1300" y="2232" text-anchor="end" font-size="9.5" font-weight="700" fill="#6b3fa0">FK</text>
+<text x="1044" y="2256" font-size="12" font-weight="600" fill="#15202b">return_ID</text>
+<text x="1182" y="2256" font-size="11" fill="#5b6b7c">integer</text>
+<text x="1300" y="2256" text-anchor="end" font-size="9.5" font-weight="700" fill="#6b3fa0">FK</text>
+<text x="1044" y="2280" font-size="12" font-weight="600" fill="#15202b">amount</text>
+<text x="1182" y="2280" font-size="11" fill="#5b6b7c">numeric(12,2)</text>
+<text x="1044" y="2304" font-size="12" font-weight="600" fill="#15202b">currency</text>
+<text x="1182" y="2304" font-size="11" fill="#5b6b7c">char(3)</text>
+<text x="1044" y="2328" font-size="12" font-weight="600" fill="#15202b">refund_reason</text>
+<text x="1182" y="2328" font-size="11" fill="#5b6b7c">varchar(500)</text>
+<text x="1044" y="2352" font-size="12" font-weight="600" fill="#15202b">refund_status</text>
+<text x="1182" y="2352" font-size="11" fill="#5b6b7c">varchar(20)</text>
+<text x="1044" y="2376" font-size="12" font-weight="600" fill="#15202b">provider_reference</text>
+<text x="1182" y="2376" font-size="11" fill="#5b6b7c">varchar(150)</text>
+<text x="1044" y="2400" font-size="12" font-weight="600" fill="#15202b">requested_date</text>
+<text x="1182" y="2400" font-size="11" fill="#5b6b7c">timestamp</text>
+<text x="1044" y="2424" font-size="12" font-weight="600" fill="#15202b">processed_date</text>
+<text x="1182" y="2424" font-size="11" fill="#5b6b7c">timestamp</text>
+<text x="1044" y="2448" font-size="12" font-weight="600" fill="#15202b">resolution_notes</text>
+<text x="1182" y="2448" font-size="11" fill="#5b6b7c">text</text>
+<text x="1044" y="2472" font-size="12" font-weight="600" fill="#15202b">status</text>
+<text x="1182" y="2472" font-size="11" fill="#5b6b7c">boolean</text>
+<text x="1044" y="2496" font-size="12" font-weight="600" fill="#15202b">creation_date</text>
+<text x="1182" y="2496" font-size="11" fill="#5b6b7c">timestamp</text>
+<text x="1044" y="2520" font-size="12" font-weight="600" fill="#15202b">last_update</text>
+<text x="1182" y="2520" font-size="11" fill="#5b6b7c">timestamp</text>
+</g>
+<g>
+<rect x="1360" y="110" width="280" height="380" rx="8" fill="#ffffff" stroke="#a33b5c" stroke-width="1.8"/>
+<path d="M 1360 118 Q 1360 110 1368 110 H 1632 Q 1640 110 1640 118 V 144 H 1360 Z" fill="#a33b5c"/>
+<text x="1372" y="132" font-size="14" font-weight="700" fill="#ffffff">tb_returns</text>
+<text x="1628" y="132" text-anchor="end" font-size="10" fill="#eaf2fb">Posventa</text>
+<text x="1372" y="162" font-size="12" font-weight="600" fill="#15202b">ID</text>
+<text x="1510" y="162" font-size="11" fill="#5b6b7c">integer</text>
+<text x="1628" y="162" text-anchor="end" font-size="9.5" font-weight="700" fill="#a33b5c">PK</text>
+<text x="1372" y="186" font-size="12" font-weight="600" fill="#15202b">buyer_order_ID</text>
+<text x="1510" y="186" font-size="11" fill="#5b6b7c">integer</text>
+<text x="1628" y="186" text-anchor="end" font-size="9.5" font-weight="700" fill="#a33b5c">FK</text>
+<text x="1372" y="210" font-size="12" font-weight="600" fill="#15202b">order_item_ID</text>
+<text x="1510" y="210" font-size="11" fill="#5b6b7c">integer</text>
+<text x="1628" y="210" text-anchor="end" font-size="9.5" font-weight="700" fill="#a33b5c">FK</text>
+<text x="1372" y="234" font-size="12" font-weight="600" fill="#15202b">user_ID</text>
+<text x="1510" y="234" font-size="11" fill="#5b6b7c">integer</text>
+<text x="1628" y="234" text-anchor="end" font-size="9.5" font-weight="700" fill="#a33b5c">FK</text>
+<text x="1372" y="258" font-size="12" font-weight="600" fill="#15202b">quantity</text>
+<text x="1510" y="258" font-size="11" fill="#5b6b7c">integer</text>
+<text x="1372" y="282" font-size="12" font-weight="600" fill="#15202b">return_reason</text>
+<text x="1510" y="282" font-size="11" fill="#5b6b7c">varchar(500)</text>
+<text x="1372" y="306" font-size="12" font-weight="600" fill="#15202b">return_status</text>
+<text x="1510" y="306" font-size="11" fill="#5b6b7c">varchar(20)</text>
+<text x="1372" y="330" font-size="12" font-weight="600" fill="#15202b">requested_date</text>
+<text x="1510" y="330" font-size="11" fill="#5b6b7c">timestamp</text>
+<text x="1372" y="354" font-size="12" font-weight="600" fill="#15202b">received_date</text>
+<text x="1510" y="354" font-size="11" fill="#5b6b7c">timestamp</text>
+<text x="1372" y="378" font-size="12" font-weight="600" fill="#15202b">resolved_date</text>
+<text x="1510" y="378" font-size="11" fill="#5b6b7c">timestamp</text>
+<text x="1372" y="402" font-size="12" font-weight="600" fill="#15202b">resolution_notes</text>
+<text x="1510" y="402" font-size="11" fill="#5b6b7c">text</text>
+<text x="1372" y="426" font-size="12" font-weight="600" fill="#15202b">status</text>
+<text x="1510" y="426" font-size="11" fill="#5b6b7c">boolean</text>
+<text x="1372" y="450" font-size="12" font-weight="600" fill="#15202b">creation_date</text>
+<text x="1510" y="450" font-size="11" fill="#5b6b7c">timestamp</text>
+<text x="1372" y="474" font-size="12" font-weight="600" fill="#15202b">last_update</text>
+<text x="1510" y="474" font-size="11" fill="#5b6b7c">timestamp</text>
+</g>
+<g>
+<rect x="1360" y="668" width="280" height="284" rx="8" fill="#ffffff" stroke="#a33b5c" stroke-width="1.8"/>
+<path d="M 1360 676 Q 1360 668 1368 668 H 1632 Q 1640 668 1640 676 V 702 H 1360 Z" fill="#a33b5c"/>
+<text x="1372" y="690" font-size="14" font-weight="700" fill="#ffffff">tbd_return_items</text>
+<text x="1628" y="690" text-anchor="end" font-size="10" fill="#eaf2fb">Posventa</text>
+<text x="1372" y="720" font-size="12" font-weight="600" fill="#15202b">ID</text>
+<text x="1510" y="720" font-size="11" fill="#5b6b7c">integer</text>
+<text x="1628" y="720" text-anchor="end" font-size="9.5" font-weight="700" fill="#a33b5c">PK</text>
+<text x="1372" y="744" font-size="12" font-weight="600" fill="#15202b">return_ID</text>
+<text x="1510" y="744" font-size="11" fill="#5b6b7c">integer</text>
+<text x="1628" y="744" text-anchor="end" font-size="9.5" font-weight="700" fill="#a33b5c">FK</text>
+<text x="1372" y="768" font-size="12" font-weight="600" fill="#15202b">order_item_ID</text>
+<text x="1510" y="768" font-size="11" fill="#5b6b7c">integer</text>
+<text x="1628" y="768" text-anchor="end" font-size="9.5" font-weight="700" fill="#a33b5c">FK</text>
+<text x="1372" y="792" font-size="12" font-weight="600" fill="#15202b">quantity</text>
+<text x="1510" y="792" font-size="11" fill="#5b6b7c">integer</text>
+<text x="1372" y="816" font-size="12" font-weight="600" fill="#15202b">unit_amount</text>
+<text x="1510" y="816" font-size="11" fill="#5b6b7c">numeric(12,2)</text>
+<text x="1372" y="840" font-size="12" font-weight="600" fill="#15202b">item_reason</text>
+<text x="1510" y="840" font-size="11" fill="#5b6b7c">varchar(500)</text>
+<text x="1372" y="864" font-size="12" font-weight="600" fill="#15202b">item_condition</text>
+<text x="1510" y="864" font-size="11" fill="#5b6b7c">varchar(20)</text>
+<text x="1372" y="888" font-size="12" font-weight="600" fill="#15202b">status</text>
+<text x="1510" y="888" font-size="11" fill="#5b6b7c">boolean</text>
+<text x="1372" y="912" font-size="12" font-weight="600" fill="#15202b">creation_date</text>
+<text x="1510" y="912" font-size="11" fill="#5b6b7c">timestamp</text>
+<text x="1372" y="936" font-size="12" font-weight="600" fill="#15202b">last_update</text>
+<text x="1510" y="936" font-size="11" fill="#5b6b7c">timestamp</text>
+</g>
+<g>
+<rect x="1360" y="1034" width="280" height="308" rx="8" fill="#ffffff" stroke="#a33b5c" stroke-width="1.8"/>
+<path d="M 1360 1042 Q 1360 1034 1368 1034 H 1632 Q 1640 1034 1640 1042 V 1068 H 1360 Z" fill="#a33b5c"/>
+<text x="1372" y="1056" font-size="14" font-weight="700" fill="#ffffff">tb_cancellations</text>
+<text x="1628" y="1056" text-anchor="end" font-size="10" fill="#eaf2fb">Posventa</text>
+<text x="1372" y="1086" font-size="12" font-weight="600" fill="#15202b">ID</text>
+<text x="1510" y="1086" font-size="11" fill="#5b6b7c">integer</text>
+<text x="1628" y="1086" text-anchor="end" font-size="9.5" font-weight="700" fill="#a33b5c">PK</text>
+<text x="1372" y="1110" font-size="12" font-weight="600" fill="#15202b">buyer_order_ID</text>
+<text x="1510" y="1110" font-size="11" fill="#5b6b7c">integer</text>
+<text x="1628" y="1110" text-anchor="end" font-size="9.5" font-weight="700" fill="#a33b5c">FK</text>
+<text x="1372" y="1134" font-size="12" font-weight="600" fill="#15202b">user_ID</text>
+<text x="1510" y="1134" font-size="11" fill="#5b6b7c">integer</text>
+<text x="1628" y="1134" text-anchor="end" font-size="9.5" font-weight="700" fill="#a33b5c">FK</text>
+<text x="1372" y="1158" font-size="12" font-weight="600" fill="#15202b">cancellation_reason</text>
+<text x="1510" y="1158" font-size="11" fill="#5b6b7c">varchar(500)</text>
+<text x="1372" y="1182" font-size="12" font-weight="600" fill="#15202b">cancellation_status</text>
+<text x="1510" y="1182" font-size="11" fill="#5b6b7c">varchar(20)</text>
+<text x="1372" y="1206" font-size="12" font-weight="600" fill="#15202b">requested_date</text>
+<text x="1510" y="1206" font-size="11" fill="#5b6b7c">timestamp</text>
+<text x="1372" y="1230" font-size="12" font-weight="600" fill="#15202b">resolved_date</text>
+<text x="1510" y="1230" font-size="11" fill="#5b6b7c">timestamp</text>
+<text x="1372" y="1254" font-size="12" font-weight="600" fill="#15202b">resolution_notes</text>
+<text x="1510" y="1254" font-size="11" fill="#5b6b7c">text</text>
+<text x="1372" y="1278" font-size="12" font-weight="600" fill="#15202b">status</text>
+<text x="1510" y="1278" font-size="11" fill="#5b6b7c">boolean</text>
+<text x="1372" y="1302" font-size="12" font-weight="600" fill="#15202b">creation_date</text>
+<text x="1510" y="1302" font-size="11" fill="#5b6b7c">timestamp</text>
+<text x="1372" y="1326" font-size="12" font-weight="600" fill="#15202b">last_update</text>
+<text x="1510" y="1326" font-size="11" fill="#5b6b7c">timestamp</text>
+</g>
+<g>
+<rect x="1360" y="1400" width="280" height="260" rx="8" fill="#ffffff" stroke="#a33b5c" stroke-width="1.8"/>
+<path d="M 1360 1408 Q 1360 1400 1368 1400 H 1632 Q 1640 1400 1640 1408 V 1434 H 1360 Z" fill="#a33b5c"/>
+<text x="1372" y="1422" font-size="14" font-weight="700" fill="#ffffff">tbd_cancellation_items</text>
+<text x="1628" y="1422" text-anchor="end" font-size="10" fill="#eaf2fb">Posventa</text>
+<text x="1372" y="1452" font-size="12" font-weight="600" fill="#15202b">ID</text>
+<text x="1510" y="1452" font-size="11" fill="#5b6b7c">integer</text>
+<text x="1628" y="1452" text-anchor="end" font-size="9.5" font-weight="700" fill="#a33b5c">PK</text>
+<text x="1372" y="1476" font-size="12" font-weight="600" fill="#15202b">cancellation_ID</text>
+<text x="1510" y="1476" font-size="11" fill="#5b6b7c">integer</text>
+<text x="1628" y="1476" text-anchor="end" font-size="9.5" font-weight="700" fill="#a33b5c">FK</text>
+<text x="1372" y="1500" font-size="12" font-weight="600" fill="#15202b">order_item_ID</text>
+<text x="1510" y="1500" font-size="11" fill="#5b6b7c">integer</text>
+<text x="1628" y="1500" text-anchor="end" font-size="9.5" font-weight="700" fill="#a33b5c">FK</text>
+<text x="1372" y="1524" font-size="12" font-weight="600" fill="#15202b">quantity</text>
+<text x="1510" y="1524" font-size="11" fill="#5b6b7c">integer</text>
+<text x="1372" y="1548" font-size="12" font-weight="600" fill="#15202b">unit_amount</text>
+<text x="1510" y="1548" font-size="11" fill="#5b6b7c">numeric(12,2)</text>
+<text x="1372" y="1572" font-size="12" font-weight="600" fill="#15202b">item_reason</text>
+<text x="1510" y="1572" font-size="11" fill="#5b6b7c">varchar(500)</text>
+<text x="1372" y="1596" font-size="12" font-weight="600" fill="#15202b">status</text>
+<text x="1510" y="1596" font-size="11" fill="#5b6b7c">boolean</text>
+<text x="1372" y="1620" font-size="12" font-weight="600" fill="#15202b">creation_date</text>
+<text x="1510" y="1620" font-size="11" fill="#5b6b7c">timestamp</text>
+<text x="1372" y="1644" font-size="12" font-weight="600" fill="#15202b">last_update</text>
+<text x="1510" y="1644" font-size="11" fill="#5b6b7c">timestamp</text>
+</g>
+<g>
+<rect x="1688" y="110" width="280" height="524" rx="8" fill="#ffffff" stroke="#3b566e" stroke-width="1.8"/>
+<path d="M 1688 118 Q 1688 110 1696 110 H 1960 Q 1968 110 1968 118 V 144 H 1688 Z" fill="#3b566e"/>
+<text x="1700" y="132" font-size="14" font-weight="700" fill="#ffffff">tb_logs</text>
+<text x="1956" y="132" text-anchor="end" font-size="10" fill="#eaf2fb">Auditoría</text>
+<text x="1700" y="162" font-size="12" font-weight="600" fill="#15202b">ID</text>
+<text x="1838" y="162" font-size="11" fill="#5b6b7c">integer</text>
+<text x="1956" y="162" text-anchor="end" font-size="9.5" font-weight="700" fill="#3b566e">PK</text>
+<text x="1700" y="186" font-size="12" font-weight="600" fill="#15202b">table_name</text>
+<text x="1838" y="186" font-size="11" fill="#5b6b7c">varchar(80)</text>
+<text x="1700" y="210" font-size="12" font-weight="600" fill="#15202b">table_operation</text>
+<text x="1838" y="210" font-size="11" fill="#5b6b7c">varchar(20)</text>
+<text x="1700" y="234" font-size="12" font-weight="600" fill="#15202b">db_user</text>
+<text x="1838" y="234" font-size="11" fill="#5b6b7c">varchar(80)</text>
+<text x="1700" y="258" font-size="12" font-weight="600" fill="#15202b">record_id</text>
+<text x="1838" y="258" font-size="11" fill="#5b6b7c">integer</text>
+<text x="1700" y="282" font-size="12" font-weight="600" fill="#15202b">operation_date</text>
+<text x="1838" y="282" font-size="11" fill="#5b6b7c">timestamp</text>
+<text x="1700" y="306" font-size="12" font-weight="600" fill="#15202b">table_description</text>
+<text x="1838" y="306" font-size="11" fill="#5b6b7c">text</text>
+<text x="1700" y="330" font-size="12" font-weight="600" fill="#15202b">operation_status</text>
+<text x="1838" y="330" font-size="11" fill="#5b6b7c">boolean</text>
+<text x="1700" y="354" font-size="12" font-weight="600" fill="#15202b">request_id</text>
+<text x="1838" y="354" font-size="11" fill="#5b6b7c">varchar(100)</text>
+<text x="1700" y="378" font-size="12" font-weight="600" fill="#15202b">actor_id</text>
+<text x="1838" y="378" font-size="11" fill="#5b6b7c">integer</text>
+<text x="1700" y="402" font-size="12" font-weight="600" fill="#15202b">actor_role</text>
+<text x="1838" y="402" font-size="11" fill="#5b6b7c">varchar(20)</text>
+<text x="1700" y="426" font-size="12" font-weight="600" fill="#15202b">endpoint</text>
+<text x="1838" y="426" font-size="11" fill="#5b6b7c">varchar(255)</text>
+<text x="1700" y="450" font-size="12" font-weight="600" fill="#15202b">method</text>
+<text x="1838" y="450" font-size="11" fill="#5b6b7c">varchar(10)</text>
+<text x="1700" y="474" font-size="12" font-weight="600" fill="#15202b">outcome</text>
+<text x="1838" y="474" font-size="11" fill="#5b6b7c">varchar(20)</text>
+<text x="1700" y="498" font-size="12" font-weight="600" fill="#15202b">http_status</text>
+<text x="1838" y="498" font-size="11" fill="#5b6b7c">integer</text>
+<text x="1700" y="522" font-size="12" font-weight="600" fill="#15202b">duration_ms</text>
+<text x="1838" y="522" font-size="11" fill="#5b6b7c">integer</text>
+<text x="1700" y="546" font-size="12" font-weight="600" fill="#15202b">source</text>
+<text x="1838" y="546" font-size="11" fill="#5b6b7c">varchar(40)</text>
+<text x="1700" y="570" font-size="12" font-weight="600" fill="#15202b">ip</text>
+<text x="1838" y="570" font-size="11" fill="#5b6b7c">varchar(64)</text>
+<text x="1700" y="594" font-size="12" font-weight="600" fill="#15202b">before_data</text>
+<text x="1838" y="594" font-size="11" fill="#5b6b7c">jsonb</text>
+<text x="1700" y="618" font-size="12" font-weight="600" fill="#15202b">after_data</text>
+<text x="1838" y="618" font-size="11" fill="#5b6b7c">jsonb</text>
+</g>
+<line x1="48" y1="2620" x2="1968" y2="2620" stroke="#cfd8e3"/>
+<text x="48" y="2646" font-size="14" font-weight="700" fill="#0b5cad">Lectura por dominio</text>
+<text x="60" y="2665" font-size="11.5" fill="#3b4a5a">• Cada columna es un dominio funcional y se lee de arriba hacia abajo.</text>
+<text x="60" y="2681" font-size="11.5" fill="#3b4a5a">• Cuentas, Catálogo, Pedidos y envíos, Pagos, Posventa y Auditoría.</text>
+<text x="60" y="2697" font-size="11.5" fill="#3b4a5a">• Las llaves PK, FK y UK se marcan en cada columna.</text>
+<text x="48" y="2721" font-size="14" font-weight="700" fill="#0b5cad">Relaciones</text>
+<text x="60" y="2740" font-size="11.5" fill="#3b4a5a">• Las líneas siguen las llaves foráneas del esquema desplegado.</text>
+<text x="60" y="2756" font-size="11.5" fill="#3b4a5a">• Las tablas puente usan llave primaria compuesta (pk + fk).</text>
+<text x="60" y="2772" font-size="11.5" fill="#3b4a5a">• tb_buyer_orders incluye buyer_ID e idempotency_key de la migración.</text>
+<text x="48" y="2796" font-size="14" font-weight="700" fill="#0b5cad">Trazabilidad</text>
+<text x="60" y="2815" font-size="11.5" fill="#3b4a5a">• tb_logs concentra la auditoría SQL con request_id y actor.</text>
+<text x="60" y="2831" font-size="11.5" fill="#3b4a5a">• Los diccionarios completos están en docs/diccionario-sql.md.</text>
+<text x="60" y="2847" font-size="11.5" fill="#3b4a5a">• El esquema se crea con sql/00_schema_postgresql.sql y 01_api_migration.sql.</text>
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 Z" fill="#9fb0c2"/></marker></defs>
+</svg></body></html>
